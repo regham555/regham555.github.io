@@ -22,7 +22,7 @@ function label(value) {
 const entries = [
   {
     company: 'Stony Brook University',
-    role: 'M.S., Computer Engineering',
+    role: 'M.S., Electrical Engineering',
     start: '2026-08',
     end: 'present',
     logo: '/logos/sbu.png',
