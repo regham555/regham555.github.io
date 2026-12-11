@@ -28,7 +28,7 @@ const entries = [
     logo: '/logos/sbu.png',
     url: 'https://www.stonybrook.edu/',
     roleUrl:
-      'https://www.stonybrook.edu/electrical/academics/graduate/engineering-in-artificial-intelligence-ms.html',
+      'https://www.stonybrook.edu/electrical/academics/graduate/electrical-engineering-ms-phd.html',
   },
   {
     company: 'Career break',

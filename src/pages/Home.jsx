@@ -118,9 +118,9 @@ export default function Home() {
       <p>
         I&apos;ve spent my career finding the gap between &ldquo;it works&rdquo;
         and &ldquo;it actually holds up&rdquo;: in banking systems, data
-        pipelines, and now in AI models, where I try to find exactly where
-        LLMs were confidently wrong. That&apos;s the gap I want to keep
-        closing.
+        pipelines, and AI models. Now I&apos;m taking that closer to the
+        hardware, studying electrical engineering at Stony Brook with a focus
+        on firmware and embedded systems.
       </p>
 
       <section className="timeline-section" aria-labelledby="timeline-heading">

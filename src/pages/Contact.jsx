@@ -17,7 +17,9 @@ export default function Contact() {
         </div>
         <div className="contact-copy">
           <p>Preferred contact</p>
-          <h2 id="contact-email">ramghimire at proton dot me</h2>
+          <h2 id="contact-email">
+            <a href="mailto:ramghimire@proton.me">ramghimire@proton.me</a>
+          </h2>
         </div>
       </section>
 
@@ -34,6 +36,19 @@ export default function Contact() {
             </a>
           </h2>
           <p>Notes and longer pieces.</p>
+        </section>
+        <section>
+          <p className="detail-label">Code</p>
+          <h2>
+            <a
+              href="https://github.com/regham555"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+          </h2>
+          <p>Projects and source for this site.</p>
         </section>
       </div>
     </article>
