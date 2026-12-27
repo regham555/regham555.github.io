@@ -39,7 +39,8 @@ function useMelt(index) {
     let frame
 
     const tick = (now) => {
-      const p = Math.min(1, (now - start) / MELT_MS)
+      // The first frame can carry a timestamp from just before `start`.
+      const p = Math.min(1, Math.max(0, now - start) / MELT_MS)
       // Rises fast, drains slowly: 0 at both ends, so the melt starts and
       // finishes on a sharp frame.
       const k = Math.sin(Math.PI * p) ** 1.5

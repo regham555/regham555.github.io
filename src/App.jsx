@@ -11,7 +11,6 @@ import Home from './pages/Home.jsx'
 import Projects from './pages/Projects.jsx'
 import Contact from './pages/Contact.jsx'
 import Photos from './pages/Photos.jsx'
-import Album from './pages/Album.jsx'
 
 function Layout() {
   const location = useLocation()
@@ -74,7 +73,7 @@ export default function App() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/photos" element={<Photos />} />
-        <Route path="/photos/:slug" element={<Album />} />
+        <Route path="/photos/:slug" element={<Photos />} />
       </Route>
     </Routes>
   )

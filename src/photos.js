@@ -3,11 +3,20 @@ function withThumb(photo) {
   return { ...photo, thumb: `/photos/thumbs/${file}.webp` }
 }
 
+// `wide` and `tall` list which photos share the screen on landscape and portrait
+// screens: tall photos sit side by side on one, wide photos stack on the other.
+// Every photo of an album belongs in both.
+const t = (n) => `/photos/trek${n}.jpg`
+const y = (n) => `/photos/yosemite${n}.jpg`
+
 export const albums = [
   {
     slug: 'langtang-and-gosaikunda',
     title: 'Langtang and Gosaikunda',
     date: 'April 2025',
+    cover: t(2),
+    wide: [[t(1), t(3), t(5)], [t(2)], [t(4)], [t(7)], [t(8)]],
+    tall: [[t(1)], [t(3)], [t(5)], [t(2), t(4), t(7), t(8)]],
     topics: ['Nature', 'Nepal'],
     summary:
       'Sneak peek of 9-day trek from Kathmandu to Langtang and Gosaikunda lake',
@@ -61,6 +70,9 @@ export const albums = [
     slug: 'yosemite-and-tahoe',
     title: 'Yosemite and Tahoe',
     date: 'February – March 2024',
+    cover: y(1),
+    wide: [[y(3)], [y(2), y(4), y(6)], [y(5)], [y(7), y(8), y(10)], [y(9)], [y(1)]],
+    tall: [[y(2)], [y(3), y(5)], [y(4)], [y(6)], [y(7)], [y(8)], [y(10)], [y(9), y(1)]],
     topics: ['Nature', 'California'],
     summary: 'Personal photos from Yosemite and Tahoe.',
     photos: [
