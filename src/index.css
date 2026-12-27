@@ -1702,6 +1702,7 @@ h1 {
 .gallery-slide.is-visible {
   opacity: 1;
   pointer-events: auto;
+  will-change: transform, opacity;
 }
 
 /* Tall photos side by side, or on tall screens wide photos stacked. */
@@ -1745,7 +1746,7 @@ h1 {
   height: 100%;
   object-fit: cover;
   background: center / cover no-repeat;
-  transform: scale(var(--zoom, 1));
+  transform: translateY(var(--drift, 0%));
 }
 
 .gallery-panel::after,
