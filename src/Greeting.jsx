@@ -11,14 +11,16 @@ const ROTATE_MS = 2000
 // The melt: the phrase warps and pools for MELT_MS while the languages
 // cross-fade, then the filter is removed so the text is drawn sharp again.
 const MELT_MS = 500
-const MELT_SCALE = 18 // peak displacement, in px
-const MELT_BLUR = 1.6 // peak blur before the alpha threshold, in px
+const MELT_SCALE = 26 // peak displacement, in px
+const MELT_BLUR = 2.4 // peak blur before the alpha threshold, in px
+const MELT_DROP = 4 // how far the letters sag at the peak, in px
 
 function useMelt(index) {
   const slot = useRef(null)
   const turbulence = useRef(null)
   const displace = useRef(null)
   const blur = useRef(null)
+  const drop = useRef(null)
   const first = useRef(true)
 
   useEffect(() => {
@@ -43,9 +45,12 @@ function useMelt(index) {
       const k = Math.sin(Math.PI * p) ** 1.5
       displace.current?.setAttribute('scale', (MELT_SCALE * k).toFixed(2))
       blur.current?.setAttribute('stdDeviation', (MELT_BLUR * k).toFixed(2))
+      drop.current?.setAttribute('dy', (MELT_DROP * k).toFixed(2))
+      // Stretch the noise as the melt goes on, so the warp reads as drips
+      // running down rather than a fixed ripple.
       turbulence.current?.setAttribute(
         'baseFrequency',
-        `0.012 ${(0.05 + 0.03 * p).toFixed(4)}`,
+        `0.006 ${(0.03 - 0.012 * p).toFixed(4)}`,
       )
       if (p < 1) {
         frame = requestAnimationFrame(tick)
@@ -61,7 +66,7 @@ function useMelt(index) {
     }
   }, [index])
 
-  return { slot, turbulence, displace, blur }
+  return { slot, turbulence, displace, blur, drop }
 }
 
 export default function Greeting() {
@@ -112,8 +117,8 @@ export default function Greeting() {
           <feTurbulence
             ref={melt.turbulence}
             type="fractalNoise"
-            baseFrequency="0.012 0.05"
-            numOctaves="2"
+            baseFrequency="0.006 0.03"
+            numOctaves="1"
             seed="7"
             result="noise"
           />
@@ -126,13 +131,14 @@ export default function Greeting() {
             yChannelSelector="G"
             result="warped"
           />
-          <feGaussianBlur ref={melt.blur} in="warped" stdDeviation="0" result="soft" />
+          <feOffset ref={melt.drop} in="warped" dx="0" dy="0" result="sagged" />
+          <feGaussianBlur ref={melt.blur} in="sagged" stdDeviation="0" result="soft" />
           {/* Pull the softened edges back to a hard outline, so the letters
               pool together like a liquid instead of looking blurry. */}
           <feColorMatrix
             in="soft"
             type="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
           />
         </filter>
       </svg>
