@@ -2,6 +2,15 @@
 // rises at 1 and sets at 2. Each half crosses the sky from right to left.
 export const REST = 0.12 // where the sun or moon waits until it is moved
 
+// Kept while moving between pages, so each one opens at the same time of day.
+export const clock = { time: null, touched: false }
+
+export function startTime() {
+  const night = document.documentElement.dataset.theme === 'dark'
+  const known = clock.time !== null && clock.time >= 1 === night
+  return known ? clock.time : (night ? 1 : 0) + REST
+}
+
 const rgb = (hex) =>
   [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
 const mix = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t)

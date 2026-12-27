@@ -1,14 +1,16 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Compass from '../Compass.jsx'
 import Greeting from '../Greeting.jsx'
-import { REST } from '../daylight.js'
+import { startTime } from '../daylight.js'
+import { useFlags } from '../flags.js'
+import HeroFlags from '../HeroFlags.jsx'
 import HeroPeaks from '../HeroPeaks.jsx'
-import HeroSky from '../HeroSky.jsx'
 import Lightbox from '../Lightbox.jsx'
 import { getAlbum } from '../photos.js'
 import { timeline } from '../timeline.js'
 import TimelineEntry from '../TimelineEntry.jsx'
 import { createRange } from '../range.js'
+import Sky from '../Sky.jsx'
 import { useSmallScreen } from '../shaderEnv.js'
 import { useTrail } from '../useTrail.js'
 
@@ -24,12 +26,15 @@ export default function Home() {
   const [photoAt, setPhotoAt] = useState(null)
   const small = useSmallScreen()
   const range = useMemo(() => createRange(small ? 0.5 : 1), [small])
-  const [time, setTime] = useState(() =>
-    document.documentElement.dataset.theme === 'dark' ? 1 + REST : REST,
-  )
+  const [time, setTime] = useState(startTime)
   const [place, setPlace] = useState(null)
   const [ridgeUp, setRidgeUp] = useState(false)
   const onRidge = useCallback(() => setRidgeUp(true), [])
+  const { flags, plant, remove, clear } = useFlags()
+  // The ridge parts around the cursor, so it stays closed under a new flag
+  // until the cursor moves on.
+  const [planted, setPlanted] = useState(null)
+  const cardWasOpen = useRef(false)
   useTrail(trailRef)
 
   useEffect(() => {
@@ -39,21 +44,71 @@ export default function Home() {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
+  useEffect(() => {
+    if (!planted) return undefined
+    const onMove = ({ clientX, clientY }) => {
+      if (Math.hypot(clientX - planted.x, clientY - planted.y) > 130) {
+        setPlanted(null)
+      }
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [planted])
+
+  const onHeroClick = (event) => {
+    // A tap that closes a place's card shouldn't also plant a flag.
+    if (!ridgeUp || cardWasOpen.current) return
+    if (event.target.closest('a, button, nav, h1, p, [role="slider"]')) return
+    const hero = event.currentTarget.querySelector('.hero-ridge')
+    const box = hero.getBoundingClientRect()
+    const spot = range.pick(
+      event.clientX - box.left,
+      event.clientY - box.top,
+      box.width,
+      box.height,
+      time,
+    )
+    if (!spot) return
+    plant(spot)
+    setPlanted({ x: event.clientX, y: event.clientY })
+  }
+
+  const plantSomewhere = () => {
+    const part = (Math.random() + flags.length * 0.618) % 1
+    plant({ x: 0.25 + part * 0.5, y: 0.3 + Math.random() * 0.2 })
+  }
+
   return (
     <article className="intro home">
-      <section className="hero">
-        <HeroSky onTime={setTime} />
+      {/* Planting has a button below for keyboards and screen readers. */}
+      <section
+        className="hero"
+        onPointerDown={() => {
+          cardWasOpen.current = place !== null
+        }}
+        onClick={onHeroClick}
+      >
+        <Sky onTime={setTime} />
         <div className="hero-ridge" aria-hidden="true">
           <Suspense fallback={null}>
             <HeroRidge
               range={range}
               time={time}
-              calm={place !== null}
+              calm={place !== null || planted !== null}
               onReady={onRidge}
             />
           </Suspense>
         </div>
         <canvas className="hero-pour" aria-hidden="true" />
+        {ridgeUp && (
+          <HeroFlags
+            flags={flags}
+            range={range}
+            time={time}
+            hidden={scrolled}
+            onRemove={remove}
+          />
+        )}
         {ridgeUp && (
           <HeroPeaks
             range={range}
@@ -77,13 +132,35 @@ export default function Home() {
           Looking for roles as an <strong>Embedded Systems Engineer</strong> or{' '}
           <strong>RTL Design Engineer</strong>.
         </p>
-        <button
-          type="button"
-          className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
-          onClick={() => sectionRef.current.scrollIntoView()}
-        >
-          Experience <span aria-hidden="true">↓</span>
-        </button>
+        <div className="hero-actions">
+          <button
+            type="button"
+            className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
+            onClick={() => sectionRef.current.scrollIntoView()}
+          >
+            Experience <span aria-hidden="true">↓</span>
+          </button>
+          {ridgeUp && (
+            <button
+              type="button"
+              className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
+              title="Or click anywhere on the ridge"
+              onClick={plantSomewhere}
+            >
+              Plant a flag
+            </button>
+          )}
+          {ridgeUp && flags.length > 0 && (
+            <button
+              type="button"
+              className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
+              aria-label="Clear flags"
+              onClick={clear}
+            >
+              Clear
+            </button>
+          )}
+        </div>
       </section>
 
       <section
@@ -126,10 +203,7 @@ export default function Home() {
             </div>
             <div className="trail-end-copy">
               <p className="trail-end-title">Where it started</p>
-              <p className="trail-end-links">
-                <Link to="/projects">See my work</Link>
-                <Link to="/contact">Get in touch</Link>
-              </p>
+              <Compass />
             </div>
           </div>
         </div>

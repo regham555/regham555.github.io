@@ -36,7 +36,7 @@ export function createStars(canvas) {
 
   return {
     // `text` is the box to leave dark, relative to the canvas.
-    layout(text) {
+    layout(text, page) {
       const ratio = Math.min(2, window.devicePixelRatio || 1)
       width = canvas.offsetWidth
       height = canvas.offsetHeight
@@ -63,7 +63,9 @@ export function createStars(canvas) {
       const middle = width > 1000 ? 44 : 0
       const spots = [
         [text.right + right * 0.8, height * 0.17, Math.min(56, right * 0.13)],
-        [width * 0.6, height * 0.575, middle],
+        page
+          ? [text.left * 0.45, height * 0.58, Math.min(52, text.left * 0.27)]
+          : [width * 0.6, height * 0.575, middle],
         [text.left * 0.5, height * 0.17, Math.min(56, text.left * 0.3)],
       ]
       figures = spots

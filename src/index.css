@@ -658,7 +658,7 @@ h1 {
   padding: 2rem 0 42vh;
 }
 
-.hero > :not(.hero-ridge, .hero-sky) {
+.hero > :not(.hero-ridge, .sky) {
   z-index: 1;
 }
 
@@ -687,7 +687,7 @@ h1 {
 }
 
 /* The sky: a glow around the sun or moon, and color along the horizon. */
-.hero-sky {
+.sky {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -697,7 +697,7 @@ h1 {
 }
 
 /* Fades in below the header, so the glow has no hard edge there. */
-.hero-sky::before {
+.sky::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -711,12 +711,64 @@ h1 {
   mask-image: linear-gradient(transparent, #000 16%);
 }
 
-.sky-stars {
+/* On Work and Contact the page scrolls over a sky that stays put. */
+.sky--page {
+  position: fixed;
+  top: 5rem;
+  left: 0;
+  width: 100%;
+}
+
+:root:has(.sky--page) .shell {
+  position: relative;
+  z-index: 1;
+  /* Lets the sun be picked up in the gap above the text. */
+  pointer-events: none;
+}
+
+:root:has(.sky--page) :is(.top, .page) {
+  pointer-events: auto;
+}
+
+/* Without margins to sit in, it stays at the top of the page instead. */
+@media (max-width: 999px) {
+  .sky--page {
+    position: absolute;
+    bottom: auto;
+    height: calc(100svh - 5rem);
+  }
+
+  .sky--page .sky-body svg {
+    scale: 0.7;
+  }
+
+  .sky--page .sky-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sky--page {
+    top: 7.65rem;
+    height: calc(100svh - 7.65rem);
+  }
+}
+
+.sky-stars,
+.sky-clouds {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   color: #f7ecdb;
+}
+
+.sky-clouds {
+  color: #a3705c;
+}
+
+:root[data-theme="dark"] .sky-clouds {
+  color: #a9a4bb;
 }
 
 .sky-body {
@@ -936,10 +988,15 @@ h1 {
   opacity: 1;
 }
 
-.hero-next {
+.hero-actions {
   position: absolute;
   bottom: 1.5rem;
   left: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-next {
   padding: 0.45rem 1rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -952,6 +1009,80 @@ h1 {
     opacity 0.25s ease,
     transform 0.25s ease,
     visibility 0.25s;
+}
+
+/* Flags planted on the ridge, and the trail between them. */
+.hero-flags {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+
+.hero-flags.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-flags > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-flags polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 8;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The foot of the pole stands on the spot. */
+.flag {
+  position: absolute;
+  width: 28px;
+  height: 36px;
+  margin: -35px 0 0 -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: flag-plant 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.flag svg {
+  display: block;
+}
+
+.flag-cloth {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+
+.flag:hover .flag-cloth {
+  opacity: 0.6;
+}
+
+.flag:focus-visible {
+  outline: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+@keyframes flag-plant {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
 }
 
 /* Only useful at the top, so it leaves as soon as the page moves. */
@@ -1113,16 +1244,90 @@ h1 {
   line-height: 1.25;
 }
 
-.trail-end-links {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin: 0.6rem 0 0;
+/* The end of the trail points on to the other pages. */
+.compass {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 1.5rem auto 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
 }
 
-.trail-end-links a {
-  font-weight: 600;
-  color: var(--accent);
+.compass svg {
+  position: absolute;
+  inset: 0;
+}
+
+.compass-ticks {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 4;
+  stroke-dasharray: 1 18.373;
+  opacity: 0.6;
+}
+
+.compass-needle {
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.compass-north {
+  fill: var(--accent);
+}
+
+.compass-south {
+  fill: var(--muted);
+  opacity: 0.5;
+}
+
+.compass-needle circle {
+  fill: var(--paper);
+}
+
+.compass a {
+  position: absolute;
+  padding: 0.25rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.compass a:hover {
+  text-decoration: underline;
+}
+
+.compass a:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.compass a:nth-of-type(odd) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.compass a:nth-of-type(even) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.compass a:nth-of-type(1) {
+  top: 10px;
+}
+
+.compass a:nth-of-type(2) {
+  right: 7px;
+}
+
+.compass a:nth-of-type(3) {
+  bottom: 10px;
+}
+
+.compass a:nth-of-type(4) {
+  left: 9px;
 }
 
 .timeline {
@@ -1938,16 +2143,17 @@ h1 {
     display: grid;
     grid-template-columns: 3.5rem 1fr;
     column-gap: 0.85rem;
-    align-items: end;
+    align-items: start;
     text-align: left;
   }
 
+  /* Level with the foot of the flag. */
   .trail-end-title {
-    margin-top: 0;
+    margin-top: 1.1rem;
   }
 
-  .trail-end-links {
-    justify-content: flex-start;
+  .compass {
+    margin-left: 0;
   }
 
   .timeline-item:nth-child(odd) .stack {
@@ -2006,6 +2212,8 @@ h1 {
   .hero-canvas,
   .hero-next,
   .hero-peaks,
+  .hero-flags,
+  .compass-needle,
   .peak,
   .peak-card,
   .fold,
@@ -2024,6 +2232,7 @@ h1 {
   }
 
   .lightbox,
+  .flag,
   .peak-card {
     animation: none;
   }

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { lightAt, nameOf, REST } from './daylight.js'
+import { createClouds } from './clouds.js'
+import { clock, lightAt, nameOf, REST, startTime } from './daylight.js'
 import { useDark, useReducedMotion } from './shaderEnv.js'
 import { createStars } from './stars.js'
 import { setTheme } from './theme.js'
 
 const STEPS = 40 // how finely the ridge follows the light, per day or night
 const RADIUS = 25
+const WIDE = 1000 // from here a page has margins that can hold the sky
 
 // The sun and moon are made of grains, like the ridge.
 const grains = Array.from({ length: 150 }, (_, i) => {
@@ -27,21 +29,32 @@ function place(progress, width, height) {
   }
 }
 
-export default function HeroSky({ onTime }) {
+// On a page the sun slips through the gap between the header and the text, and
+// only sinks once it is out in the margins.
+function placeBeside(progress, width, height, column) {
+  const x = width * (0.94 - 0.88 * progress)
+  if (width < WIDE) return { x, y: 24 }
+  const out = Math.max(0, column.left - x, x - column.right) / column.left
+  return { x, y: 26 + (height * 0.42 - 26) * clamp(out) ** 1.6 }
+}
+
+// `page` puts the sky behind a page of text instead of inside Home's opening.
+export default function Sky({ page = false, onTime }) {
   const dark = useDark()
   const still = useReducedMotion()
   const rootRef = useRef(null)
   const api = useRef(null)
-  const [label, setLabel] = useState(() => (dark ? 'Evening' : 'Morning'))
-  const [progress, setProgress] = useState(REST)
-  const [touched, setTouched] = useState(false)
+  const [label, setLabel] = useState(() => nameOf(startTime()))
+  const [progress, setProgress] = useState(() => startTime() % 1)
+  const [touched, setTouched] = useState(clock.touched)
 
   useEffect(() => {
     const root = rootRef.current
-    const hero = root.parentElement
     const body = root.querySelector('.sky-body')
     const stars = createStars(root.querySelector('.sky-stars'))
-    let time = document.documentElement.dataset.theme === 'dark' ? 1 + REST : REST
+    const clouds = createClouds(root.querySelector('.sky-clouds'))
+    let time = startTime()
+    let column = { left: 0, right: 0 }
     let width = 1
     let height = 1
     let cursor = null
@@ -50,9 +63,15 @@ export default function HeroSky({ onTime }) {
     let tween = 0
     let onScreen = true
 
+    const spotAt = (part) =>
+      page
+        ? placeBeside(part, width, height, column)
+        : place(part, width, height)
+
     const paint = (now) => {
       const night = time >= 1 ? clamp(Math.min(time - 1, 2 - time) / 0.08) : 0
-      return stars.draw({ night, now, cursor, still }) || (night > 0 && !still)
+      clouds.draw({ night: time >= 1, now, cursor, still })
+      return stars.draw({ night, now, cursor, still }) || !still
     }
     const loop = (now) => {
       frame = paint(now) && onScreen ? requestAnimationFrame(loop) : 0
@@ -63,16 +82,17 @@ export default function HeroSky({ onTime }) {
 
     const show = () => {
       const part = time >= 1 ? time - 1 : time
-      const spot = place(part, width, height)
+      const spot = spotAt(part)
       const light = lightAt(time)
+      clock.time = time
       body.style.transform = `translate(${spot.x}px, ${spot.y}px)`
       root.style.setProperty('--x', `${spot.x}px`)
       root.style.setProperty('--y', `${spot.y}px`)
-      root.style.setProperty('--glow', rgba(light.glow, light.shine))
-      root.style.setProperty('--horizon', rgba(light.horizon, light.haze))
+      root.style.setProperty('--glow', rgba(light.glow, light.shine * (page ? 0.7 : 1)))
+      root.style.setProperty('--horizon', rgba(light.horizon, light.haze * (page ? 0.35 : 1)))
       setLabel(nameOf(time))
       setProgress(part)
-      onTime(Math.min(1.999, Math.round(time * STEPS) / STEPS))
+      onTime?.(Math.min(1.999, Math.round(time * STEPS) / STEPS))
       wake()
     }
 
@@ -108,19 +128,39 @@ export default function HeroSky({ onTime }) {
       glide(night ? 1.999 : 0.999, 600, () => rise(!night))
     }
 
-    const layout = () => {
-      width = root.offsetWidth
-      height = root.offsetHeight
-      const box = root.getBoundingClientRect()
-      const parts = [...hero.querySelectorAll('h1, p')].map((el) =>
-        el.getBoundingClientRect(),
+    // The parts of the sky to keep clear, relative to it.
+    const aroundWords = (box) => {
+      const parts = [...root.parentElement.querySelectorAll('h1, p')].map(
+        (el) => el.getBoundingClientRect(),
       )
-      stars.layout({
+      return {
         left: Math.min(...parts.map((r) => r.left)) - box.left,
         right: Math.max(...parts.map((r) => r.right)) - box.left,
         top: parts[0].top - box.top,
         bottom: parts.at(-1).bottom - box.top,
-      })
+      }
+    }
+    const besideColumn = (box) => {
+      const text = document.querySelector('.page').getBoundingClientRect()
+      return {
+        left: text.left,
+        right: text.right,
+        // A wide page scrolls over the sky; a narrow one carries it along.
+        top: width < WIDE ? text.top - box.top : 0,
+        bottom: height,
+      }
+    }
+
+    const layout = () => {
+      // The observer can report once more while the page is being left.
+      if (!root.isConnected) return
+      width = root.offsetWidth
+      height = root.offsetHeight
+      const box = root.getBoundingClientRect()
+      const text = page ? besideColumn(box) : aroundWords(box)
+      column = text
+      stars.layout(text, page)
+      clouds.layout(text)
       show()
     }
 
@@ -131,9 +171,10 @@ export default function HeroSky({ onTime }) {
       const part = time >= 1 ? time - 1 : time
       drag = {
         from: event.clientX,
-        grip: event.clientX - place(part, width, height).x,
+        grip: event.clientX - spotAt(part).x,
         moved: false,
       }
+      clock.touched = true
       setTouched(true)
     }
     const onMove = (event) => {
@@ -167,6 +208,7 @@ export default function HeroSky({ onTime }) {
           show()
         }
       } else return
+      clock.touched = true
       setTouched(true)
       event.preventDefault()
     }
@@ -174,7 +216,7 @@ export default function HeroSky({ onTime }) {
       if (event.pointerType === 'touch') return
       const box = root.getBoundingClientRect()
       cursor = { x: event.clientX - box.left, y: event.clientY - box.top }
-      if (time >= 1) wake()
+      wake()
     }
 
     api.current = {
@@ -212,14 +254,15 @@ export default function HeroSky({ onTime }) {
       body.removeEventListener('keydown', onKey)
       window.removeEventListener('pointermove', onCursor)
     }
-  }, [onTime, still])
+  }, [onTime, page, still])
 
   // The header's theme button moves the sky too.
   useEffect(() => api.current?.follow(dark), [dark])
 
   return (
-    <div className="hero-sky" ref={rootRef}>
+    <div className={page ? 'sky sky--page' : 'sky'} ref={rootRef}>
       <canvas className="sky-stars" aria-hidden="true" />
+      <canvas className="sky-clouds" aria-hidden="true" />
       <div
         className="sky-body"
         role="slider"

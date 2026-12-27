@@ -102,10 +102,10 @@ export function createRange(lift) {
 
   // Where a point of the range lands on screen, from 0 to 1 each way. This
   // repeats the projection of ParticleField in shaders 5.2.
-  const project = (x, y, time) => {
+  const project = (x, y, light) => {
     const column = Math.round(x * (COLUMNS - 1))
     const row = Math.round(y * (ROWS - 1))
-    const { level } = shade(lightAt(time), heights[row * COLUMNS + column])
+    const { level } = shade(light, heights[row * COLUMNS + column])
     const z = (level - 0.5) * CAMERA.depth
     const angle = (CAMERA.rotationX * Math.PI) / 180
     const up = (y - 0.5) * Math.cos(angle) + z * Math.sin(angle)
@@ -120,15 +120,42 @@ export function createRange(lift) {
 
   // The highest point on screen around `x`, which is where a summit shows.
   const crest = (x, reach, time) => {
+    const light = lightAt(time)
     let best = { x: 0, y: Infinity }
     for (let dx = -reach; dx <= reach; dx += 0.004) {
       for (let y = 0.05; y < 0.6; y += 0.01) {
-        const point = project(x + dx, y, time)
+        const point = project(x + dx, y, light)
         if (point.y < best.y) best = point
       }
     }
     return best
   }
 
-  return { image, crest }
+  const locate = (x, y, time) => project(x, y, lightAt(time))
+
+  // The place on the range shown at a point of the screen, in px, or null for
+  // the open sky.
+  const pick = (left, top, width, height, time) => {
+    const light = lightAt(time)
+    let best = null
+    let nearest = 14
+    for (let row = 0; row < ROWS; row += 1) {
+      for (let column = 0; column < COLUMNS; column += 2) {
+        const x = column / (COLUMNS - 1)
+        const y = row / (ROWS - 1)
+        const point = project(x, y, light)
+        const distance = Math.hypot(
+          point.x * width - left,
+          point.y * height - top,
+        )
+        if (distance < nearest) {
+          nearest = distance
+          best = { x, y }
+        }
+      }
+    }
+    return best
+  }
+
+  return { image, crest, locate, pick }
 }
