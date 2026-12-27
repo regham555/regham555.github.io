@@ -124,13 +124,12 @@ export default function Home() {
         <p>
           I&apos;m an electrical engineering master&apos;s student at Stony
           Brook, moving from software to the hardware beneath it. I spent over
-          three years building data pipelines and banking APIs. Now I design
-          digital logic in SystemVerilog, with a focus on firmware and embedded
-          systems.
+          three years building data pipelines and banking APIs. Now I
+          design and verify digital logic in SystemVerilog.
         </p>
         <p className="hero-role">
-          Looking for roles as an <strong>Embedded Systems Engineer</strong> or{' '}
-          <strong>RTL Design Engineer</strong>.
+          Looking for roles as an <strong>RTL Design Engineer</strong> or{' '}
+          <strong>Design Verification Engineer</strong>.
         </p>
         <div className="hero-actions">
           <button
