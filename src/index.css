@@ -1233,3 +1233,16 @@ h1 {
     transition: none;
   }
 }
+
+.project-tools-title {
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-tools {
+  margin-top: 0.4rem;
+}

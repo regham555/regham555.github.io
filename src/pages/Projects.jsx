@@ -16,17 +16,27 @@ const projects = [
     ],
   },
   {
-    title: 'SystemVerilog 2D Convolution Project',
+    title: '2D Convolution Accelerator',
     description:
-      'A hardware implementation of a configurable 2D convolution engine for image-processing workloads.',
-    tags: ['SystemVerilog', 'FPGA', 'Digital design'],
-    date: 'Starts Oct 2026',
-    codeUrl: 'https://github.com/regham555?tab=repositories',
+      'A parameterized 2D convolution accelerator in SystemVerilog, with an FSM controller, a pipelined MAC, ping-pong input buffers and AXI-Stream interfaces.',
+    tags: ['SystemVerilog', 'Questa', 'Synopsys Design Compiler', 'AXI-Stream'],
+    date: 'Fall 2026',
+    status: 'Complete',
     tone: 'systems',
     plan: [
-      'Parameterise kernel size and data width instead of fixing a 3x3 filter.',
-      'Check the engine against a software reference model.',
-      'Record timing and resource usage after synthesis.',
+      'Passed 10,000 constrained-random tests in Questa with 0 errors at 12, 18 and 24-bit widths.',
+      'Debugged stride and handshake bugs from simulation logs and waveforms, and extended the testbench to measure per-convolution delay.',
+      'Retimed the MAC with compile_ultra -retime, cutting the clock period up to 36% (1.4 ns to 0.9 ns at 18 bits).',
+      'Double-buffered the inputs so loading overlaps compute, for about 1.4x less execution time at 24 bits.',
+      'Compared area, power, energy and area-delay product across configurations and documented the trade-offs.',
+    ],
+    tools: [
+      'Write RTL',
+      'Compile (vlog)',
+      'Simulate (vsim)',
+      'Inspect waveforms in Questa',
+      'Synthesize with dc_shell',
+      'Read timing, area and power reports',
     ],
   },
   {
@@ -118,8 +128,8 @@ export default function Projects() {
             </div>
             <div className="project-meta">
               <span className="status-badge">
-                <span aria-hidden="true" />
-                Coming soon
+                {project.status !== 'Complete' && <span aria-hidden="true" />}
+                {project.status ?? 'Coming soon'}
               </span>
               <span className="project-date">{project.date}</span>
             </div>
@@ -139,18 +149,36 @@ export default function Projects() {
                 onClick={() => toggle(project.title)}
               >
                 <span className="project-toggle-icon" aria-hidden="true" />
-                {expanded.has(project.title) ? 'Hide scope' : 'Planned scope'}
+                {expanded.has(project.title)
+                  ? 'Hide details'
+                  : project.status === 'Complete'
+                    ? 'Results'
+                    : 'Planned scope'}
               </button>
-              <a href={project.codeUrl} target="_blank" rel="noreferrer">
-                Code
-              </a>
+              {project.codeUrl && (
+                <a href={project.codeUrl} target="_blank" rel="noreferrer">
+                  Code
+                </a>
+              )}
             </div>
             {expanded.has(project.title) && (
-              <ul className="project-plan" id={panelId(project.title)}>
-                {project.plan.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ul>
+              <div id={panelId(project.title)}>
+                <ul className="project-plan">
+                  {project.plan.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+                {project.tools && (
+                  <>
+                    <h3 className="project-tools-title">Tools and flow</h3>
+                    <ol className="project-plan project-tools">
+                      {project.tools.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+              </div>
             )}
           </article>
         ))}

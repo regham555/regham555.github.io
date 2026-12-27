@@ -6,7 +6,7 @@
     <style>
       @page {
         size: letter;
-        margin: 0.5in 0.6in;
+        margin: 0.4in 0.6in;
       }
 
       body {
@@ -109,13 +109,9 @@
     <h2>Summary</h2>
     <p>
       Master&rsquo;s student in Electrical Engineering at Stony Brook University,
-      focused on firmware and embedded systems, with nearly three years of professional software engineering experience
-      building data pipelines, REST APIs, and distributed systems at scale.
-      Background spans applied machine learning research, AI model evaluation,
-      and full-stack development, with hands-on experience in Python, Java,
-      SQL, and cloud platforms. Comfortable working across technical and
-      non-technical teams, and experienced in teaching and presenting technical
-      work to broad audiences.
+      focused on firmware and embedded systems, with nearly three years of
+      professional software engineering experience building data pipelines,
+      REST APIs, and distributed systems at scale.
     </p>
 
     <h2>Education</h2>
@@ -124,18 +120,62 @@
       <span class="when">Aug 2026 &ndash; Present</span>
     </div>
     <p class="coursework">
-      Relevant Coursework: Deep Learning Algorithms and Software, Stochastic
-      Systems, Advanced Digital System Design and Generation
+      Relevant Coursework: Advanced Digital System Design and Generation, Deep
+      Learning Algorithms and Software, Stochastic Systems
     </p>
     <div class="entry">
       <span class="what"><a href="https://www.alasu.edu/academics/programs-majors/programs/BS-Computer-Science.php">B.S., Computer Science</a> | <a href="https://www.alasu.edu/">Alabama State University</a></span>
       <span class="when">Jan 2018 &ndash; May 2021</span>
     </div>
+    <p class="coursework">
+      Relevant Coursework: Data Structures and Algorithms (C++), Operating
+      Systems, Computer Architecture
+    </p>
+
+    <h2>Projects</h2>
+    <div class="entry">
+      <span class="what">2D Convolution Accelerator (SystemVerilog, Questa, Synopsys Design Compiler)</span>
+      <span class="when">Fall 2026</span>
+    </div>
+    <ul>
+      <li>
+        Designed and verified a parameterized 2D convolution accelerator (FSM
+        controller, pipelined MAC, ping-pong input buffers) with AXI-Stream
+        interfaces; passed 10,000 constrained-random tests with 0 errors at 12,
+        18, and 24-bit widths.
+      </li>
+      <li>
+        Debugged stride and handshake bugs from logs and waveforms, and extended
+        the testbench to measure per-convolution delay.
+      </li>
+      <li>
+        Retimed the MAC with compile_ultra -retime, cutting the clock period up
+        to 36% (1.4 ns to 0.9 ns at 18 bits), and double-buffered the inputs for
+        about 1.4&times; less execution time at 24 bits; analyzed the area,
+        power, energy, and area-delay trade-offs.
+      </li>
+    </ul>
+    <div class="entry">
+      <span class="what">Family Recipe Chatbot (LLM Fine-Tuning)</span>
+      <span class="when">Fall 2026</span>
+    </div>
+    <ul>
+      <li>
+        Fine-tuned Mistral-7B-Instruct with QLoRA (4-bit, LoRA rank 16) on 203
+        unpublished family recipes in PyTorch and Hugging Face, with a custom
+        training loop and early stopping on a dev set.
+      </li>
+      <li>
+        Raised quiz accuracy from 55.2% to 68.0% by adding 2,318 generated,
+        leak-free training pairs, and reached 96.1% with a retrieval-augmented
+        (RAG) pipeline on the base model.
+      </li>
+    </ul>
 
     <h2>Experience</h2>
     <div class="entry">
       <span class="what">Software Engineer | <a href="https://www.alfainsurance.com/">Alfa Insurance</a></span>
-      <span class="when">Apr 2023 &ndash; Jan 2025</span>
+      <span class="when">Feb 2023 &ndash; Jan 2025</span>
     </div>
     <ul>
       <li>
@@ -147,15 +187,10 @@
         Designed and integrated distributed systems using a microservices
         architecture to improve scalability and maintainability.
       </li>
-      <li>
-        Investigated and resolved data quality issues in production pipelines,
-        and collaborated with cross-functional teams to align technical
-        solutions with business objectives.
-      </li>
     </ul>
 
     <div class="entry">
-      <span class="what">AI Coding Evaluator (RLHF) | <a href="https://outlier.ai/">Outlier AI</a></span>
+      <span class="what">AI Coding Evaluator (RLHF), Part-time | <a href="https://outlier.ai/">Outlier AI</a></span>
       <span class="when">Sept 2023 &ndash; Jan 2025</span>
     </div>
     <ul>
@@ -168,7 +203,7 @@
 
     <div class="entry">
       <span class="what">Software Engineer | <a href="https://www.fisglobal.com/">FIS Global</a></span>
-      <span class="when">Sept 2021 &ndash; Dec 2022</span>
+      <span class="when">July 2021 &ndash; Dec 2022</span>
     </div>
     <ul>
       <li>
@@ -201,18 +236,6 @@
     </ul>
 
     <div class="entry">
-      <span class="what">Student Assistant (Information Technology) | <a href="https://www.lib.alasu.edu/">Levi Watkins Learning Center</a></span>
-      <span class="when">Aug 2020 &ndash; May 2021</span>
-    </div>
-    <ul>
-      <li>
-        Provided frontline technical support in a busy academic computer lab,
-        troubleshooting hardware, software, and network issues while
-        maintaining equipment functionality.
-      </li>
-    </ul>
-
-    <div class="entry">
       <span class="what">
         Student Research Assistant | <a href="https://www.alasu.edu/">Alabama State University</a>
       </span>
@@ -230,32 +253,24 @@
       </li>
     </ul>
 
-    <div class="entry">
-      <span class="what">Teacher | <a href="https://www.microsoft.com/en-us/teals">Microsoft TEALS</a> Volunteer</span>
-      <span class="when">Aug 2022 &ndash; Feb 2023</span>
-    </div>
-    <ul>
-      <li>
-        Taught Introduction to Computer Science, including Python and Snap, to
-        70+ high school students using project-based learning.
-      </li>
-    </ul>
-
     <h2>Skills</h2>
     <div class="skills">
-      <p><span>Languages:</span> Python, Java, SQL, R</p>
+      <p><span>Languages:</span> C, C++, SystemVerilog, VHDL, Python, Java, SQL, R</p>
       <p>
-        <span>AI &amp; Data:</span> Machine learning, model evaluation (RLHF),
-        data pipelines, data validation, Tableau
+        <span>EDA Tools:</span> Questa/ModelSim (vlog, vsim, waveform viewer),
+        Synopsys Design Compiler (dc_shell)
       </p>
       <p>
-        <span>Frameworks &amp; Messaging:</span> Spring Boot, Angular, REST
-        APIs, Kafka, microservices
+        <span>Hardware Concepts:</span> pipelining, retiming, FSM design, double
+        buffering, AXI-Stream, area/power/timing analysis
       </p>
-      <p><span>Databases:</span> SQL Server, Oracle, MongoDB</p>
       <p>
-        <span>Cloud &amp; DevOps:</span> AWS (IAM, EC2, RDS), GCP, Git,
-        Jenkins, Maven, Octopus, CI/CD
+        <span>AI &amp; Data:</span> PyTorch, Hugging Face (Transformers, PEFT),
+        LoRA fine-tuning, RAG, model evaluation (RLHF), Tableau
+      </p>
+      <p>
+        <span>Backend &amp; Cloud:</span> Spring Boot, Angular, REST APIs, Kafka,
+        SQL Server, Oracle, MongoDB, AWS, GCP, Git, Jenkins, CI/CD
       </p>
     </div>
   </body>
