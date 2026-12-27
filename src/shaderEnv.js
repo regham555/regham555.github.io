@@ -31,16 +31,3 @@ const tallScreen = media('(max-aspect-ratio: 1/1)')
 export const useReducedMotion = () => useSyncExternalStore(...reducedMotion)
 export const useTallScreen = () => useSyncExternalStore(...tallScreen)
 export const useSmallScreen = () => useSyncExternalStore(...smallScreen)
-
-// The height of the ridge is read from these colors. Light mode needs darker
-// ones to show on paper, so it reads the red channel, where terracotta spans
-// about the same range as the dark palette's luminance.
-export const ridgePalettes = {
-  dark: {
-    peak: '#f5ae8c',
-    valley: '#6b2a1d',
-    shading: 0.7,
-    source: 'luminance',
-  },
-  light: { peak: '#c4705c', valley: '#401a12', shading: 0, source: 'red' },
-}

@@ -1,18 +1,14 @@
-import { useState } from 'react'
-import { ParticleField, Shader, SimplexNoise } from 'shaders/react'
-import {
-  ridgePalettes,
-  useDark,
-  useReducedMotion,
-  useSmallScreen,
-} from './shaderEnv.js'
+import { useMemo, useState } from 'react'
+import { ImageTexture, ParticleField, Shader } from 'shaders/react'
+import { CAMERA } from './range.js'
+import { useReducedMotion, useSmallScreen } from './shaderEnv.js'
 
-export default function HeroRidge() {
-  const dark = useDark()
+export default function HeroRidge({ range, time, calm, onReady }) {
   const still = useReducedMotion()
   const small = useSmallScreen()
   const [ready, setReady] = useState(false)
-  const palette = dark ? ridgePalettes.dark : ridgePalettes.light
+  const image = useMemo(() => range.image(time), [range, time])
+  const night = time >= 1
 
   // Without WebGPU the canvas stays transparent and the page is unaffected.
   return (
@@ -20,29 +16,26 @@ export default function HeroRidge() {
       className={ready ? 'hero-canvas is-ready' : 'hero-canvas'}
       disableTelemetry
       maxPixelRatio={2}
-      onReady={() => setReady(true)}
+      onReady={() => {
+        setReady(true)
+        onReady()
+      }}
     >
       <ParticleField
-        count={small ? 14000 : 32000}
-        depth={0.75}
-        depthSource={palette.source}
-        depthShading={palette.shading}
+        count={small ? 16000 : 40000}
+        depth={CAMERA.depth}
+        depthSource={night ? 'luminance' : 'red'}
+        depthShading={night ? 0.7 : 0}
         particleSize={0.42}
-        rotationX={-62}
-        zoom={1.6}
-        offsetY={0.36}
-        wobble={still ? 0 : 0.2}
+        rotationX={CAMERA.rotationX}
+        zoom={CAMERA.zoom}
+        offsetY={CAMERA.offsetY}
+        wobble={still ? 0 : 0.25}
         cursorMode={still ? 'none' : 'push'}
-        cursorStrength={0.6}
+        // Holds still under an open label, so the peak stays below its pin.
+        cursorStrength={calm ? 0 : 0.6}
       >
-        <SimplexNoise
-          colorA={palette.peak}
-          colorB={palette.valley}
-          scale={1.4}
-          contrast={0.2}
-          seed={7}
-          speed={still ? 0 : 0.05}
-        />
+        <ImageTexture url={image} objectFit="fill" />
       </ParticleField>
     </Shader>
   )

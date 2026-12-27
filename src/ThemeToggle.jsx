@@ -1,21 +1,8 @@
-import { useEffect, useState } from 'react'
-
-function currentTheme() {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
-}
+import { useDark } from './shaderEnv.js'
+import { setTheme } from './theme.js'
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(currentTheme)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try {
-      localStorage.setItem('theme', theme)
-    } catch {
-      // Storage can be unavailable in private windows; the theme still applies.
-    }
-  }, [theme])
-
+  const theme = useDark() ? 'dark' : 'light'
   const next = theme === 'dark' ? 'light' : 'dark'
 
   return (

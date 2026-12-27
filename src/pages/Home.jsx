@@ -1,10 +1,15 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Greeting from '../Greeting.jsx'
+import { REST } from '../daylight.js'
+import HeroPeaks from '../HeroPeaks.jsx'
+import HeroSky from '../HeroSky.jsx'
 import Lightbox from '../Lightbox.jsx'
 import { getAlbum } from '../photos.js'
 import { timeline } from '../timeline.js'
 import TimelineEntry from '../TimelineEntry.jsx'
+import { createRange } from '../range.js'
+import { useSmallScreen } from '../shaderEnv.js'
 import { useTrail } from '../useTrail.js'
 
 // The shader library is large, so it loads after the page itself.
@@ -17,6 +22,14 @@ export default function Home() {
   const sectionRef = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   const [photoAt, setPhotoAt] = useState(null)
+  const small = useSmallScreen()
+  const range = useMemo(() => createRange(small ? 0.5 : 1), [small])
+  const [time, setTime] = useState(() =>
+    document.documentElement.dataset.theme === 'dark' ? 1 + REST : REST,
+  )
+  const [place, setPlace] = useState(null)
+  const [ridgeUp, setRidgeUp] = useState(false)
+  const onRidge = useCallback(() => setRidgeUp(true), [])
   useTrail(trailRef)
 
   useEffect(() => {
@@ -29,12 +42,27 @@ export default function Home() {
   return (
     <article className="intro home">
       <section className="hero">
+        <HeroSky onTime={setTime} />
         <div className="hero-ridge" aria-hidden="true">
           <Suspense fallback={null}>
-            <HeroRidge />
+            <HeroRidge
+              range={range}
+              time={time}
+              calm={place !== null}
+              onReady={onRidge}
+            />
           </Suspense>
         </div>
         <canvas className="hero-pour" aria-hidden="true" />
+        {ridgeUp && (
+          <HeroPeaks
+            range={range}
+            time={time}
+            hidden={scrolled}
+            open={place}
+            setOpen={setPlace}
+          />
+        )}
         <h1>
           <Greeting />
         </h1>

@@ -658,7 +658,7 @@ h1 {
   padding: 2rem 0 42vh;
 }
 
-.hero > :not(.hero-ridge) {
+.hero > :not(.hero-ridge, .hero-sky) {
   z-index: 1;
 }
 
@@ -683,6 +683,235 @@ h1 {
   left: calc(50% - 50vw);
   width: 100vw;
   mask-image: linear-gradient(#000 82%, transparent);
+  pointer-events: none;
+}
+
+/* The sky: a glow around the sun or moon, and color along the horizon. */
+.hero-sky {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Fades in below the header, so the glow has no hard edge there. */
+.hero-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle 22rem at var(--x) var(--y),
+      var(--glow),
+      transparent
+    ),
+    linear-gradient(transparent 32%, var(--horizon) 74%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%);
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #f7ecdb;
+}
+
+.sky-body {
+  position: absolute;
+  top: -32px;
+  left: -32px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #c8553a;
+  cursor: grab;
+  /* A finger dragging sideways moves the sun; up and down still scrolls. */
+  touch-action: pan-y;
+}
+
+:root[data-theme="dark"] .sky-body {
+  color: #f7ecdb;
+}
+
+.sky-body:active {
+  cursor: grabbing;
+}
+
+.sky-body:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.sky-body svg {
+  display: block;
+  fill: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.sky-body:hover svg {
+  transform: scale(1.12);
+}
+
+.sky-hint {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: opacity 0.4s ease;
+  user-select: none;
+}
+
+.sky-hint.is-done {
+  opacity: 0;
+}
+
+.hero-peaks {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s;
+}
+
+/* A card can cover the text on small screens. */
+.hero > .hero-peaks {
+  z-index: 2;
+}
+
+.hero-peaks.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Each pin stands on its summit. */
+.peak {
+  position: absolute;
+  transition: top 0.4s ease;
+}
+
+.peak.is-open {
+  z-index: 1;
+}
+
+.peak-pin {
+  position: absolute;
+  bottom: -8px;
+  left: -22px;
+  width: 44px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.peak-pin::before,
+.peak-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.peak-pin::before {
+  bottom: 8px;
+  width: 1px;
+  height: 26px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.peak-pin::after {
+  bottom: 32px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--accent);
+  box-sizing: content-box;
+  transition: scale 0.2s ease;
+}
+
+.peak.is-open .peak-pin::after {
+  scale: 1.35;
+}
+
+.peak-pin:focus-visible {
+  outline: 2px solid var(--accent);
+  border-radius: 8px;
+}
+
+.peak-name {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.peak.is-open .peak-name {
+  visibility: hidden;
+}
+
+.peak-card {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  display: grid;
+  width: 13rem;
+  padding: 0.5rem 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-decoration: none;
+  pointer-events: auto;
+  transform: translateX(var(--shift));
+  animation: peak-card 0.25s ease;
+}
+
+@keyframes peak-card {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.peak-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.45rem;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.peak-card strong {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.peak-card span {
+  color: var(--muted);
 }
 
 .hero-pour {
@@ -1648,6 +1877,15 @@ h1 {
 }
 
 @media (max-width: 640px) {
+  .sky-body svg {
+    scale: 0.7;
+  }
+
+  .sky-hint,
+  .peak-name {
+    display: none;
+  }
+
   /* Lines up with the entries, leaving the trail its own column. */
   .timeline-section h2 {
     padding-left: 4.35rem;
@@ -1767,6 +2005,9 @@ h1 {
   .company-logo,
   .hero-canvas,
   .hero-next,
+  .hero-peaks,
+  .peak,
+  .peak-card,
   .fold,
   .timeline-photos img,
   .trail-pennant,
@@ -1782,7 +2023,8 @@ h1 {
     display: none;
   }
 
-  .lightbox {
+  .lightbox,
+  .peak-card {
     animation: none;
   }
 
