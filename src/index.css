@@ -817,7 +817,8 @@ h1 {
 }
 
 .sky-stars,
-.sky-clouds {
+.sky-clouds,
+.sky-bats {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -827,6 +828,10 @@ h1 {
 
 .sky-clouds {
   color: #a3705c;
+}
+
+.sky-bats {
+  color: #b9a99c;
 }
 
 :root[data-theme="dark"] .sky-clouds {

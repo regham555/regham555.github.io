@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createBats } from './bats.js'
 import { createClouds } from './clouds.js'
 import { clock, lightAt, nameOf, REST, startTime } from './daylight.js'
 import { useDark, useReducedMotion } from './shaderEnv.js'
@@ -53,6 +54,7 @@ export default function Sky({ page = false, onTime }) {
     const body = root.querySelector('.sky-body')
     const stars = createStars(root.querySelector('.sky-stars'))
     const clouds = createClouds(root.querySelector('.sky-clouds'))
+    const bats = createBats(root.querySelector('.sky-bats'))
     let time = startTime()
     let column = { left: 0, right: 0 }
     let width = 1
@@ -71,6 +73,7 @@ export default function Sky({ page = false, onTime }) {
     const paint = (now) => {
       const night = time >= 1 ? clamp(Math.min(time - 1, 2 - time) / 0.08) : 0
       clouds.draw({ night: time >= 1, now, cursor, still })
+      bats.draw({ night: time >= 1, now, cursor, still })
       return stars.draw({ night, now, cursor, still }) || !still
     }
     const loop = (now) => {
@@ -161,6 +164,7 @@ export default function Sky({ page = false, onTime }) {
       column = text
       stars.layout(text, page)
       clouds.layout(text)
+      bats.layout(text, page)
       show()
     }
 
@@ -263,6 +267,7 @@ export default function Sky({ page = false, onTime }) {
     <div className={page ? 'sky sky--page' : 'sky'} ref={rootRef}>
       <canvas className="sky-stars" aria-hidden="true" />
       <canvas className="sky-clouds" aria-hidden="true" />
+      <canvas className="sky-bats" aria-hidden="true" />
       <div
         className="sky-body"
         role="slider"

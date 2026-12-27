@@ -31,6 +31,8 @@ Live at [regham555.github.io](https://regham555.github.io/).
   themselves when it comes near. (`stars.js`)
 - **Clouds and birds.** Dotted clouds part around the cursor, and a flock flies
   in formation, scatters and regroups. (`clouds.js`)
+- **Bats.** At night they hang from a branch, take short flights and scatter
+  from the cursor before returning to their places. (`bats.js`)
 
 ### Experience: the trail
 

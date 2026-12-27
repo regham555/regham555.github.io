@@ -53,7 +53,7 @@ export function createClouds(canvas) {
   let leader = null
   let trips = 0
 
-  // Everything thins out behind the words.
+  // The clouds thin out behind the words; the birds fly on at full strength.
   const clear = (x, y) =>
     x > text.left - 16 && x < text.right + 16 &&
     y > text.top - 16 && y < text.bottom + 16
@@ -101,9 +101,10 @@ export function createClouds(canvas) {
   const drawBirds = (now, step, cursor) => {
     leader.x += 34 * step
     const drift = Math.sin(now / 2600) * 14
-    if (leader.x > width + 160) {
+    // Back in from the left as soon as the last of them is out of sight.
+    if (leader.x > width + 85) {
       trips += 1
-      leader = { x: -60, y: height * (0.1 + 0.2 * noise(trips)) }
+      leader = { x: -10, y: height * (0.1 + 0.2 * noise(trips)) }
       birds.forEach(seat)
     }
     context.lineWidth = 1.5
@@ -132,7 +133,7 @@ export function createClouds(canvas) {
       }
       const flap = Math.sin(bird.phase) * 4
       const { x, y } = bird
-      context.globalAlpha = 0.85 * day * clear(x, y)
+      context.globalAlpha = 0.85 * day
       context.beginPath()
       context.moveTo(x - 8, y - flap)
       context.quadraticCurveTo(x - 3, y - 4, x, y)
