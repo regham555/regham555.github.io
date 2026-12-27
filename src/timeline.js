@@ -69,9 +69,9 @@ const entries = [
     note: 'Replaced a nightly batch process with a real-time streaming pipeline.',
     details: [
       'Replaced a nightly batch process with a real-time Kafka Streams pipeline on a team of 3 engineers, cutting data delay from up to a day to near real time for 1,000 to 5,000 events per day.',
-      'Designed and integrated distributed systems using a microservices architecture.',
+      'Developed features in Gosu, a Java-like JVM language, on Guidewire, a monolithic insurance platform.',
     ],
-    stack: ['Kafka Streams', 'Microservices', 'CI/CD'],
+    stack: ['Kafka Streams', 'Guidewire', 'Gosu', 'CI/CD'],
     url: 'https://www.alfainsurance.com/',
   },
   {
@@ -96,7 +96,7 @@ const entries = [
     details: [
       'Built REST APIs using Spring Boot and Angular, serving over 1 million users.',
       'Implemented OAuth and SAML security protocols for banking platforms, ensuring OWASP compliance.',
-      'Created 2 Spring Boot microservices on a team of 3 engineers, including one for Zelle payments that authenticated and authorized users before calling C# payment APIs.',
+      'Created 2 Spring Boot microservices on a team of 3 engineers, including one for peer-to-peer (P2P) payments that authenticated and authorized users before calling C# payment APIs.',
     ],
     stack: ['Java', 'Spring Boot', 'Angular', 'OAuth/SAML'],
     url: 'https://www.fisglobal.com/',
