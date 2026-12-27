@@ -45,6 +45,10 @@ export default function Home() {
           hardware, studying electrical engineering at Stony Brook with a focus
           on firmware and embedded systems.
         </p>
+        <p className="hero-role">
+          Looking for roles as an <strong>Embedded Systems Engineer</strong> or{' '}
+          <strong>RTL Design Engineer</strong>.
+        </p>
         <button
           type="button"
           className={scrolled ? 'hero-next is-hidden' : 'hero-next'}

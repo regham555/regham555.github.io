@@ -112,7 +112,6 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
         <img src={photo.src} alt={photo.caption || photo.place} />
         <figcaption>
           <p className="photo-place">{photo.place}</p>
-          {photo.date && <time>{photo.date}</time>}
           {photo.caption && <p>{photo.caption}</p>}
           <p className="lightbox-count">
             {index + 1} of {photos.length}

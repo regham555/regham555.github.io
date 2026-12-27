@@ -128,7 +128,6 @@ export default function Photos() {
                     <span className="gallery-caption">
                       <span className="gallery-place">{photo.place}</span>
                       <span className="gallery-note">{photo.caption}</span>
-                      <time>{photo.date}</time>
                     </span>
                   </button>
                 ))}
