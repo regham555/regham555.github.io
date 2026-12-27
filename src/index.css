@@ -689,7 +689,7 @@ h1 {
 
 /* The header is only as wide as the text, so its background is
    stretched sideways to cover what passes underneath. */
-:root:has(.home, .gallery) .top {
+:root:has(.home, .gallery, .sky--page) .top {
   background: var(--paper);
   box-shadow: 0 0 0 100vmax var(--paper);
   clip-path: inset(0 -100vmax);

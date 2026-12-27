@@ -37,7 +37,7 @@
       }
 
       h2 {
-        margin: 9pt 0 3pt;
+        margin: 7pt 0 3pt;
         padding-bottom: 1pt;
         border-bottom: 0.75pt solid #000;
         font-size: 10.5pt;
@@ -63,11 +63,6 @@
 
       .entry .what {
         font-weight: bold;
-      }
-
-      .entry .what a {
-        color: #000;
-        text-decoration: underline;
       }
 
       .entry .when {
@@ -108,154 +103,32 @@
 
     <h2>Summary</h2>
     <p>
-      Master&rsquo;s student in Electrical Engineering at Stony Brook University,
-      focused on firmware and embedded systems, with over three years of
-      professional software engineering experience building data pipelines,
-      REST APIs, and distributed systems at scale.
+      Electrical Engineering master&rsquo;s student at Stony Brook University seeking
+      Embedded Systems Engineer and RTL Design Engineer roles. SystemVerilog design and verification, backed by over three years of
+      professional software engineering.
     </p>
 
     <h2>Education</h2>
     <div class="entry">
-      <span class="what"><a href="https://www.stonybrook.edu/electrical/academics/graduate/electrical-engineering-ms-phd.html">M.S., Electrical Engineering</a> | <a href="https://www.stonybrook.edu/">Stony Brook University</a></span>
-      <span class="when">Aug 2026 &ndash; Present</span>
+      <span class="what">M.S., Electrical Engineering | Stony Brook University</span>
+      <span class="when">Aug 2026 &ndash; May 2028 (Expected)</span>
     </div>
     <p class="coursework">
-      Relevant Coursework: Advanced Digital System Design and Generation, Deep
-      Learning Algorithms and Software, Stochastic Systems
+      Coursework: Advanced Digital System Design and Generation, Deep
+      Learning Algorithms and Software, Computer Architecture
     </p>
     <div class="entry">
-      <span class="what"><a href="https://www.alasu.edu/academics/programs-majors/programs/BS-Computer-Science.php">B.S., Computer Science</a> | <a href="https://www.alasu.edu/">Alabama State University</a></span>
+      <span class="what">B.S., Computer Science | Alabama State University</span>
       <span class="when">Jan 2018 &ndash; May 2021</span>
     </div>
     <p class="coursework">
-      Relevant Coursework: Data Structures and Algorithms (C++), Operating
-      Systems, Computer Architecture
+      Coursework: Data Structures and Algorithms (C++), Operating
+      Systems, Machine Learning
     </p>
-
-    <h2>Projects</h2>
-    <div class="entry">
-      <span class="what">2D Convolution Accelerator (SystemVerilog, Questa, Synopsys Design Compiler)</span>
-      <span class="when">Fall 2026</span>
-    </div>
-    <ul>
-      <li>
-        Designed and verified a parameterized 2D convolution accelerator (FSM
-        controller, pipelined MAC, ping-pong input buffers) with AXI-Stream
-        interfaces; passed 10,000 constrained-random tests with 0 errors at 12,
-        18, and 24-bit widths.
-      </li>
-      <li>
-        Debugged stride and handshake bugs from logs and waveforms, and extended
-        the testbench to measure per-convolution delay.
-      </li>
-      <li>
-        Retimed the MAC with compile_ultra -retime, cutting the clock period up
-        to 36% (1.4 ns to 0.9 ns at 18 bits), and double-buffered the inputs for
-        about 1.4&times; less execution time at 24 bits; analyzed the area,
-        power, energy, and area-delay trade-offs.
-      </li>
-    </ul>
-    <div class="entry">
-      <span class="what">Family Recipe Chatbot (LLM Fine-Tuning)</span>
-      <span class="when">Fall 2026</span>
-    </div>
-    <ul>
-      <li>
-        Fine-tuned Mistral-7B-Instruct with QLoRA (4-bit, LoRA rank 16) on 203
-        unpublished family recipes in PyTorch and Hugging Face, with a custom
-        training loop and early stopping on a dev set.
-      </li>
-      <li>
-        Raised quiz accuracy from 55.2% to 68.0% by adding 2,318 generated,
-        leak-free training pairs, and reached 96.1% with a retrieval-augmented
-        (RAG) pipeline on the base model.
-      </li>
-    </ul>
-
-    <h2>Experience</h2>
-    <div class="entry">
-      <span class="what">Software Engineer | <a href="https://www.alfainsurance.com/">Alfa Insurance</a></span>
-      <span class="when">Feb 2023 &ndash; Jan 2025</span>
-    </div>
-    <ul>
-      <li>
-        Architected and implemented a real-time data processing pipeline using
-        Kafka Streams, replacing a legacy batch process while maintaining
-        continuous integration and deployment.
-      </li>
-      <li>
-        Designed and integrated distributed systems using a microservices
-        architecture to improve scalability and maintainability.
-      </li>
-    </ul>
-
-    <div class="entry">
-      <span class="what">AI Coding Evaluator (RLHF), Part-time | <a href="https://outlier.ai/">Outlier AI</a></span>
-      <span class="when">Sept 2023 &ndash; Jan 2025</span>
-    </div>
-    <ul>
-      <li>
-        Evaluated and validated large language model outputs against defined
-        accuracy criteria, providing structured feedback that reduced error
-        rates and improved model performance.
-      </li>
-    </ul>
-
-    <div class="entry">
-      <span class="what">Software Engineer | <a href="https://www.fisglobal.com/">FIS Global</a></span>
-      <span class="when">July 2021 &ndash; Dec 2022</span>
-    </div>
-    <ul>
-      <li>
-        Architected and developed REST APIs using Spring Boot and Angular,
-        serving over 1 million users.
-      </li>
-      <li>
-        Implemented OAuth and SAML security protocols for banking platforms,
-        ensuring OWASP compliance.
-      </li>
-      <li>
-        Designed and deployed microservices architecture using Java Spring Boot
-        to improve system scalability and performance.
-      </li>
-    </ul>
-
-    <div class="entry">
-      <span class="what">Software Engineer Intern | <a href="https://www.hcltech.com/">HCLTech</a> (Remote)</span>
-      <span class="when">Jan 2021 &ndash; May 2021</span>
-    </div>
-    <ul>
-      <li>
-        Developed an internal tool to automate conversion of IBM mainframe
-        EBCDIC-encoded files to ASCII format.
-      </li>
-      <li>
-        Implemented a Spring Boot REST API for backend development and used
-        Angular for the user interface with comprehensive documentation.
-      </li>
-    </ul>
-
-    <div class="entry">
-      <span class="what">
-        Student Research Assistant | <a href="https://www.alasu.edu/">Alabama State University</a>
-      </span>
-      <span class="when">Oct 2019 &ndash; May 2021</span>
-    </div>
-    <ul>
-      <li>
-        Analyzed three decades of spatio-temporal Air Quality Index (AQI) data
-        using machine learning algorithms to identify trends and patterns,
-        building visualizations in Tableau and R.
-      </li>
-      <li>
-        Presented findings as a poster presentation at a university conference,
-        fielding questions from attendees.
-      </li>
-    </ul>
 
     <h2>Skills</h2>
     <div class="skills">
-      <p><span>Languages:</span> C, C++, SystemVerilog, VHDL, Python, Java, SQL, R</p>
+      <p><span>Languages:</span> C, C++, SystemVerilog, VHDL, Python, Java, JavaScript, SQL, R</p>
       <p>
         <span>EDA Tools:</span> Questa/ModelSim (vlog, vsim, waveform viewer),
         Synopsys Design Compiler (dc_shell)
@@ -273,5 +146,129 @@
         SQL Server, Oracle, MongoDB, AWS, GCP, Git, Jenkins, CI/CD
       </p>
     </div>
+
+    <h2>Projects</h2>
+    <div class="entry">
+      <span class="what">2D Convolution Accelerator (SystemVerilog, Questa, Synopsys Design Compiler)</span>
+      <span class="when">Fall 2026</span>
+    </div>
+    <ul>
+      <li>
+        Designed and verified a parameterized 2D convolution accelerator (FSM
+        controller, pipelined MAC, ping-pong input buffers) with AXI-Stream
+        interfaces; passed 10,000 constrained-random tests per run with 0 errors
+        at 12, 18, and 24-bit widths.
+      </li>
+      <li>
+        Debugged stride and handshake bugs from logs and waveforms; extended the course testbench to measure delay.
+      </li>
+      <li>
+        Retimed the MAC (compile_ultra -retime) and double-buffered the inputs,
+        cutting the clock period by up to 36% (1.4 to 0.9 ns at 18 bits) and
+        execution time by about 29% at 24 bits, for about 2.1&times; the area.
+      </li>
+    </ul>
+    <div class="entry">
+      <span class="what">Family Recipe Chatbot (LLM Fine-Tuning, Team of 3)</span>
+      <span class="when">Fall 2026</span>
+    </div>
+    <ul>
+      <li>
+        Fine-tuned Mistral-7B-Instruct with QLoRA (4-bit, LoRA rank 16) on 203
+        family recipes in PyTorch and Hugging Face, with a custom training loop and early stopping on a dev set.
+      </li>
+      <li>
+        Raised quiz accuracy from 55.2% (base model) to 68.0% by fine-tuning with
+        2,318 added leak-free training pairs; a retrieval-augmented (RAG)
+        pipeline on the base model reached 96.1%.
+      </li>
+    </ul>
+
+    <h2>Experience</h2>
+    <div class="entry">
+      <span class="what">Software Engineer | Alfa Insurance</span>
+      <span class="when">Feb 2023 &ndash; Jan 2025</span>
+    </div>
+    <ul>
+      <li>
+        Replaced a nightly batch process with a real-time Kafka Streams pipeline on a team of 3 engineers, cutting data delay from up to a day to near real time for 1,000 to 5,000 events per day.
+      </li>
+      <li>
+        Designed and integrated distributed systems using a microservices
+        architecture.
+      </li>
+    </ul>
+
+    <div class="entry">
+      <span class="what">AI Coding Evaluator (RLHF), Part-time | Outlier AI</span>
+      <span class="when">Sept 2023 &ndash; Jan 2025</span>
+    </div>
+    <ul>
+      <li>
+        Evaluated model-written code in Python, SQL, JavaScript, and Java against
+        accuracy criteria, with written feedback.
+      </li>
+    </ul>
+
+    <div class="entry">
+      <span class="what">Volunteer Teacher | Microsoft TEALS</span>
+      <span class="when">Aug 2022 &ndash; Feb 2023</span>
+    </div>
+    <ul>
+      <li>
+        Taught intro computer science to 70+ high school students through
+        project-based learning in Python and Snap.
+      </li>
+    </ul>
+
+    <div class="entry">
+      <span class="what">Software Engineer | FIS Global</span>
+      <span class="when">July 2021 &ndash; Dec 2022</span>
+    </div>
+    <ul>
+      <li>
+        Built REST APIs using Spring Boot and Angular, serving over 1 million users.
+      </li>
+      <li>
+        Implemented OAuth and SAML security protocols for banking platforms,
+        ensuring OWASP compliance.
+      </li>
+      <li>
+        Created 2 Spring Boot microservices on a team of 3 engineers, including one for Zelle payments that authenticated and authorized users before calling C# payment APIs.
+      </li>
+    </ul>
+
+    <div class="entry">
+      <span class="what">Software Engineer Intern | HCLTech (Remote)</span>
+      <span class="when">Jan 2021 &ndash; May 2021</span>
+    </div>
+    <ul>
+      <li>
+        Developed an internal tool to automate conversion of IBM mainframe
+        EBCDIC-encoded files to ASCII format.
+      </li>
+      <li>
+        Built and documented the team&rsquo;s first microservice, a Spring Boot REST API with an Angular user interface.
+      </li>
+    </ul>
+
+    <div class="entry">
+      <span class="what">
+        Student Research Assistant | Alabama State University
+      </span>
+      <span class="when">Oct 2019 &ndash; May 2021</span>
+    </div>
+    <ul>
+      <li>
+        Analyzed three decades of spatio-temporal Air Quality Index (AQI) data
+        using machine learning algorithms to identify trends and patterns,
+        building visualizations in Tableau and R.
+      </li>
+      <li>
+        Presented the findings as a
+        poster
+        at a university conference, fielding questions from attendees.
+      </li>
+    </ul>
   </body>
 </html>

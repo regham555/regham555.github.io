@@ -11,11 +11,11 @@ const projects = [
     tone: 'systems',
     diagram: 'conv',
     plan: [
-      'Passed 10,000 constrained-random tests in Questa with 0 errors at 12, 18 and 24-bit widths.',
-      'Debugged stride and handshake bugs from simulation logs and waveforms, and extended the testbench to measure per-convolution delay.',
-      'Retimed the MAC with compile_ultra -retime, cutting the clock period up to 36% (1.4 ns to 0.9 ns at 18 bits).',
-      'Double-buffered the inputs so loading overlaps compute, for about 1.4x less execution time at 24 bits.',
-      'Compared area, power, energy and area-delay product across configurations and documented the trade-offs.',
+      'Passed 10,000 constrained-random tests per run in Questa with 0 errors at 12, 18 and 24-bit widths.',
+      'Debugged stride and handshake bugs from simulation logs and waveforms, and extended the course-provided testbench to measure per-convolution delay.',
+      'Retimed the MAC with compile_ultra -retime, cutting the clock period by up to 36% (1.4 ns to 0.9 ns at 18 bits).',
+      'Double-buffered the inputs so loading overlaps compute, cutting cycles by about 19% at 24 bits. With the faster clock, execution time fell by about 29%.',
+      'Compared area, power, energy and area-delay product across configurations and documented the trade-offs: the faster design takes about 2.1x the area.',
     ],
     tools: [
       'Write RTL',
@@ -38,7 +38,7 @@ const projects = [
     codeUrl: 'https://github.com/regham555/Family-recipe-chatbot',
     plan: [
       'Fine-tuned Mistral-7B-Instruct with QLoRA (4-bit, LoRA rank 16) in PyTorch and Hugging Face, with a custom training loop and early stopping on a dev set.',
-      'Raised quiz accuracy from 55.2% to 68.0% by adding 2,318 generated, leak-free training pairs.',
+      'Raised quiz accuracy from 55.2% (base model) to 68.0% by fine-tuning with 2,318 added leak-free training pairs.',
       'Reached 96.1% with a retrieval-augmented (RAG) pipeline on the base model.',
     ],
   },

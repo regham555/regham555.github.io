@@ -32,7 +32,7 @@ const entries = [
     roleUrl:
       'https://www.stonybrook.edu/electrical/academics/graduate/electrical-engineering-ms-phd.html',
     details: [
-      'Relevant coursework: Advanced Digital System Design and Generation, Deep Learning Algorithms and Software, Stochastic Systems.',
+      'Relevant coursework: Advanced Digital System Design and Generation, Deep Learning Algorithms and Software, Computer Architecture.',
     ],
   },
   {
@@ -55,7 +55,7 @@ const entries = [
     end: '2025-01',
     logo: '/logos/outlier.svg',
     sketch: 'review',
-    note: 'Scored and corrected model outputs against accuracy criteria, reducing error rates.',
+    note: 'Scored and corrected model-written code in Python, SQL, JavaScript and Java against accuracy criteria.',
     stack: ['RLHF', 'Model evaluation'],
     url: 'https://outlier.ai/',
   },
@@ -66,10 +66,10 @@ const entries = [
     end: '2025-01',
     logo: '/logos/alfa.png',
     sketch: 'pipeline',
-    note: 'Replaced a legacy batch process with a real-time streaming pipeline.',
+    note: 'Replaced a nightly batch process with a real-time streaming pipeline.',
     details: [
-      'Architected and implemented a real-time data processing pipeline using Kafka Streams, replacing a legacy batch process while maintaining continuous integration and deployment.',
-      'Designed and integrated distributed systems using a microservices architecture to improve scalability and maintainability.',
+      'Replaced a nightly batch process with a real-time Kafka Streams pipeline on a team of 3 engineers, cutting data delay from up to a day to near real time for 1,000 to 5,000 events per day.',
+      'Designed and integrated distributed systems using a microservices architecture.',
     ],
     stack: ['Kafka Streams', 'Microservices', 'CI/CD'],
     url: 'https://www.alfainsurance.com/',
@@ -94,9 +94,9 @@ const entries = [
     sketch: 'api',
     note: 'Built REST APIs serving over a million users on banking platforms.',
     details: [
-      'Architected and developed REST APIs using Spring Boot and Angular, serving over 1 million users.',
+      'Built REST APIs using Spring Boot and Angular, serving over 1 million users.',
       'Implemented OAuth and SAML security protocols for banking platforms, ensuring OWASP compliance.',
-      'Designed and deployed microservices architecture using Java Spring Boot to improve system scalability and performance.',
+      'Created 2 Spring Boot microservices on a team of 3 engineers, including one for Zelle payments that authenticated and authorized users before calling C# payment APIs.',
     ],
     stack: ['Java', 'Spring Boot', 'Angular', 'OAuth/SAML'],
     url: 'https://www.fisglobal.com/',
@@ -111,7 +111,7 @@ const entries = [
     note: 'Built an internal tool that automated IBM mainframe EBCDIC-to-ASCII file conversion.',
     details: [
       'Developed an internal tool to automate conversion of IBM mainframe EBCDIC-encoded files to ASCII format.',
-      'Implemented a Spring Boot REST API for backend development and used Angular for the user interface with comprehensive documentation.',
+      "Built and documented the team's first microservice, a Spring Boot REST API with an Angular user interface.",
     ],
     stack: ['Spring Boot', 'Angular', 'REST APIs'],
     url: 'https://www.hcltech.com/',
@@ -157,7 +157,7 @@ const entries = [
     roleUrl:
       'https://www.alasu.edu/academics/programs-majors/programs/BS-Computer-Science.php',
     details: [
-      'Relevant coursework: Data Structures and Algorithms (C++), Operating Systems, Computer Architecture.',
+      'Relevant coursework: Data Structures and Algorithms (C++), Operating Systems, Machine Learning.',
     ],
   },
 ]

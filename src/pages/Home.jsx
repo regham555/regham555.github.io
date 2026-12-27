@@ -122,11 +122,11 @@ export default function Home() {
           <Greeting />
         </h1>
         <p>
-          I&apos;ve spent my career finding the gap between &ldquo;it works&rdquo;
-          and &ldquo;it actually holds up&rdquo;: in banking systems, data
-          pipelines, and AI models. Now I&apos;m taking that closer to the
-          hardware, studying electrical engineering at Stony Brook with a focus
-          on firmware and embedded systems.
+          I&apos;m an electrical engineering master&apos;s student at Stony
+          Brook, moving from software to the hardware beneath it. I spent over
+          three years building data pipelines and banking APIs. Now I design
+          digital logic in SystemVerilog, with a focus on firmware and embedded
+          systems.
         </p>
         <p className="hero-role">
           Looking for roles as an <strong>Embedded Systems Engineer</strong> or{' '}
