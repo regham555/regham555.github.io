@@ -29,12 +29,13 @@ const projects = [
   {
     title: 'Family Recipe Chatbot',
     description:
-      'A chatbot that answers questions about 203 unpublished family recipes, built by fine-tuning an LLM and compared against a retrieval-augmented pipeline.',
+      'A chatbot that answers questions about 203 family recipes, built by fine-tuning an LLM and compared against a retrieval-augmented pipeline. Built with two teammates for ESE 577 at Stony Brook.',
     tags: ['PyTorch', 'Hugging Face', 'QLoRA', 'RAG'],
     date: 'Fall 2026',
     status: 'Complete',
     tone: 'ai',
     diagram: 'chat',
+    codeUrl: 'https://github.com/regham555/Family-recipe-chatbot',
     plan: [
       'Fine-tuned Mistral-7B-Instruct with QLoRA (4-bit, LoRA rank 16) in PyTorch and Hugging Face, with a custom training loop and early stopping on a dev set.',
       'Raised quiz accuracy from 55.2% to 68.0% by adding 2,318 generated, leak-free training pairs.',
