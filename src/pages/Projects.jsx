@@ -44,6 +44,24 @@ const projects = [
   },
 ]
 
+const upcoming = [
+  {
+    title: 'Dual-Issue Pipelined Processor',
+    description:
+      'An 11-stage pipelined processor that can issue two instructions per cycle, with support for about 100 instructions. A Computer Architecture course project at Stony Brook.',
+    tags: ['Computer Architecture', '11-stage pipeline', 'Dual issue', 'Hazard detection'],
+    date: 'Spring 2027',
+    status: 'Planned',
+    tone: 'systems',
+    diagram: 'cpu',
+    plan: [
+      'Implement close to 100 instructions.',
+      'Split execution into 11 pipeline stages and issue up to two instructions per cycle.',
+      'Detect hazards between the two instructions issued together and against those still in the pipeline. This is the hardest part of the design.',
+    ],
+  },
+]
+
 function ConvDiagram() {
   return (
     <svg className="diagram" viewBox="0 0 320 128" role="img" aria-label="Block diagram: AXI-Stream input feeds ping-pong buffers, then a pipelined MAC, then AXI-Stream output, all driven by an FSM controller">
@@ -100,12 +118,36 @@ function ChatDiagram() {
   )
 }
 
+const STAGES = Array.from({ length: 11 }, (_, i) => i + 1)
+
+function CpuDiagram() {
+  return (
+    <svg className="diagram" viewBox="0 0 320 128" role="img" aria-label="Diagram: two instructions move side by side through 11 pipeline stages, with hazard detection watching both">
+      <text x="177" y="9" className="small">11 stages</text>
+      <text x="19" y="36" className="small">Issue 1</text>
+      <text x="19" y="64" className="small">Issue 2</text>
+      <path className="wire" d="M40 36H314M40 64H314" />
+      {STAGES.map((n) => (
+        <g key={n}>
+          <rect className="stage" x={19 + n * 25} y="26" width="19" height="20" rx="3" />
+          <text x={28.5 + n * 25} y="36.5" className="small">{n}</text>
+          <rect className="stage" x={19 + n * 25} y="54" width="19" height="20" rx="3" />
+          <text x={28.5 + n * 25} y="64.5" className="small">{n}</text>
+        </g>
+      ))}
+      <path className="wire ctl" d="M103.5 74V96M178.5 74V96M253.5 74V96" />
+      <rect x="44" y="96" width="269" height="24" rx="5" className="hot" />
+      <text x="178.5" y="108.5">Hazard detection</text>
+    </svg>
+  )
+}
+
 function panelId(title) {
   return `plan-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 }
 
 export default function Projects() {
-  const gridRef = useRef(null)
+  const pageRef = useRef(null)
   const [expanded, setExpanded] = useState(() => new Set())
 
   const toggle = (title) =>
@@ -120,10 +162,10 @@ export default function Projects() {
     })
 
   useEffect(() => {
-    const grid = gridRef.current
-    if (!grid) return undefined
+    const page = pageRef.current
+    if (!page) return undefined
 
-    const cards = [...grid.querySelectorAll('.project-card')]
+    const cards = [...page.querySelectorAll('.project-card')]
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
@@ -133,7 +175,6 @@ export default function Projects() {
       return undefined
     }
 
-    grid.classList.add('is-enhanced')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -158,80 +199,93 @@ export default function Projects() {
     return () => observer.disconnect()
   }, [])
 
+  const renderCard = (project, { Title = 'h2', wide = false } = {}) => (
+    <article
+      className={`project-card${wide ? ' project-card--wide' : ''}`}
+      key={project.title}
+    >
+      <div className={`project-visual project-visual--${project.tone}`}>
+        {project.diagram === 'conv' && <ConvDiagram />}
+        {project.diagram === 'chat' && <ChatDiagram />}
+        {project.diagram === 'cpu' && <CpuDiagram />}
+        {!project.diagram && (
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="m24 20-12 12 12 12M40 20l12 12-12 12M36 14 28 50" />
+          </svg>
+        )}
+      </div>
+      <div className="project-meta">
+        <span className="status-badge">
+          {project.status !== 'Complete' && <span aria-hidden="true" />}
+          {project.status ?? 'Coming soon'}
+        </span>
+        <span className="project-date">{project.date}</span>
+      </div>
+      <Title className="project-title">{project.title}</Title>
+      <p>{project.description}</p>
+      <ul className="project-tags" aria-label="Technologies">
+        {project.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
+      <div className="project-actions" aria-label="Project links">
+        <button
+          type="button"
+          className="project-toggle"
+          aria-expanded={expanded.has(project.title)}
+          aria-controls={panelId(project.title)}
+          onClick={() => toggle(project.title)}
+        >
+          <span className="project-toggle-icon" aria-hidden="true" />
+          {expanded.has(project.title)
+            ? 'Hide details'
+            : project.status === 'Complete'
+              ? 'Results'
+              : 'Planned scope'}
+        </button>
+        {project.codeUrl && (
+          <a href={project.codeUrl} target="_blank" rel="noreferrer">
+            Code
+          </a>
+        )}
+      </div>
+      {expanded.has(project.title) && (
+        <div id={panelId(project.title)}>
+          <ul className="project-plan">
+            {project.plan.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ul>
+          {project.tools && (
+            <>
+              <h3 className="project-tools-title">Tools and flow</h3>
+              <ol className="project-plan project-tools">
+                {project.tools.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </>
+          )}
+        </div>
+      )}
+    </article>
+  )
+
   return (
-    <article className="page">
+    <article className="page" ref={pageRef}>
       <p className="kicker">Selected work</p>
       <h1>Projects</h1>
 
-      <div className="project-grid" ref={gridRef}>
-        {projects.map((project) => (
-          <article className="project-card" key={project.title}>
-            <div className={`project-visual project-visual--${project.tone}`}>
-              {project.diagram === 'conv' && <ConvDiagram />}
-              {project.diagram === 'chat' && <ChatDiagram />}
-              {!project.diagram && (
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                  <path d="m24 20-12 12 12 12M40 20l12 12-12 12M36 14 28 50" />
-                </svg>
-              )}
-            </div>
-            <div className="project-meta">
-              <span className="status-badge">
-                {project.status !== 'Complete' && <span aria-hidden="true" />}
-                {project.status ?? 'Coming soon'}
-              </span>
-              <span className="project-date">{project.date}</span>
-            </div>
-            <h2>{project.title}</h2>
-            <p>{project.description}</p>
-            <ul className="project-tags" aria-label="Technologies">
-              {project.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-            <div className="project-actions" aria-label="Project links">
-              <button
-                type="button"
-                className="project-toggle"
-                aria-expanded={expanded.has(project.title)}
-                aria-controls={panelId(project.title)}
-                onClick={() => toggle(project.title)}
-              >
-                <span className="project-toggle-icon" aria-hidden="true" />
-                {expanded.has(project.title)
-                  ? 'Hide details'
-                  : project.status === 'Complete'
-                    ? 'Results'
-                    : 'Planned scope'}
-              </button>
-              {project.codeUrl && (
-                <a href={project.codeUrl} target="_blank" rel="noreferrer">
-                  Code
-                </a>
-              )}
-            </div>
-            {expanded.has(project.title) && (
-              <div id={panelId(project.title)}>
-                <ul className="project-plan">
-                  {project.plan.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ul>
-                {project.tools && (
-                  <>
-                    <h3 className="project-tools-title">Tools and flow</h3>
-                    <ol className="project-plan project-tools">
-                      {project.tools.map((step) => (
-                        <li key={step}>{step}</li>
-                      ))}
-                    </ol>
-                  </>
-                )}
-              </div>
-            )}
-          </article>
-        ))}
+      <div className="project-grid">
+        {projects.map((project) => renderCard(project))}
       </div>
+
+      <section className="project-soon" aria-labelledby="coming-soon">
+        <h2 id="coming-soon">Coming soon</h2>
+        {upcoming.map((project) =>
+          renderCard(project, { Title: 'h3', wide: true }),
+        )}
+      </section>
     </article>
   )
 }

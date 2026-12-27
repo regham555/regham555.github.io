@@ -32,7 +32,7 @@ const entries = [
     roleUrl:
       'https://www.stonybrook.edu/electrical/academics/graduate/electrical-engineering-ms-phd.html',
     details: [
-      'Relevant coursework: Advanced Digital System Design and Generation, Deep Learning Algorithms and Software, Computer Architecture.',
+      'Relevant coursework: Advanced Digital System Design and Generation, Deep Learning Algorithms and Software, Computer Architecture (Spring 2027).',
     ],
   },
   {
