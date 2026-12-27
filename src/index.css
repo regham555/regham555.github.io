@@ -476,7 +476,7 @@ h1 {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1rem;
   margin-top: 2rem;
 }
@@ -550,6 +550,61 @@ h1 {
   stroke-linejoin: round;
   stroke-width: 2.5;
   animation: project-float 3s ease-in-out infinite;
+}
+
+.project-visual .diagram {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  padding: 0.6rem 0.4rem;
+  animation: none;
+  stroke: none;
+}
+
+.diagram rect {
+  fill: color-mix(in srgb, var(--paper) 72%, transparent);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.diagram rect.hot {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.diagram .wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.diagram .ctl {
+  stroke-dasharray: 3 3;
+}
+
+.diagram marker path {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.diagram text {
+  fill: var(--ink);
+  font: 500 11px Outfit, system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.diagram text.small {
+  font-size: 9.5px;
+  fill: var(--muted);
+}
+
+.diagram text.score {
+  font: 400 17px Fraunces, Georgia, serif;
+}
+
+.diagram text.hi {
+  fill: var(--accent);
 }
 
 @keyframes project-float {

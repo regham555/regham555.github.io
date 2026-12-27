@@ -9,6 +9,7 @@ const projects = [
     date: 'Fall 2026',
     status: 'Complete',
     tone: 'systems',
+    diagram: 'conv',
     plan: [
       'Passed 10,000 constrained-random tests in Questa with 0 errors at 12, 18 and 24-bit widths.',
       'Debugged stride and handshake bugs from simulation logs and waveforms, and extended the testbench to measure per-convolution delay.',
@@ -26,20 +27,77 @@ const projects = [
     ],
   },
   {
-    title: 'AI Engineering Project',
+    title: 'Family Recipe Chatbot',
     description:
-      'An applied AI build focused on measurable evaluation and dependable model behavior.',
-    tags: ['Python', 'Model evaluation', 'Deep learning'],
-    date: 'Sep 2026 – Present',
-    codeUrl: 'https://github.com/regham555?tab=repositories',
+      'A chatbot that answers questions about 203 unpublished family recipes, built by fine-tuning an LLM and compared against a retrieval-augmented pipeline.',
+    tags: ['PyTorch', 'Hugging Face', 'QLoRA', 'RAG'],
+    date: 'Fall 2026',
+    status: 'Complete',
     tone: 'ai',
+    diagram: 'chat',
     plan: [
-      'Write the evaluation criteria before the model, so results stay measurable.',
-      'Train a baseline first, then improve against a fixed held-out set.',
-      'Report failure cases next to the accuracy numbers.',
+      'Fine-tuned Mistral-7B-Instruct with QLoRA (4-bit, LoRA rank 16) in PyTorch and Hugging Face, with a custom training loop and early stopping on a dev set.',
+      'Raised quiz accuracy from 55.2% to 68.0% by adding 2,318 generated, leak-free training pairs.',
+      'Reached 96.1% with a retrieval-augmented (RAG) pipeline on the base model.',
     ],
   },
 ]
+
+function ConvDiagram() {
+  return (
+    <svg className="diagram" viewBox="0 0 320 128" role="img" aria-label="Block diagram: AXI-Stream input feeds ping-pong buffers, then a pipelined MAC, then AXI-Stream output, all driven by an FSM controller">
+      <defs>
+        <marker id="arrow-conv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 8 4 0 8z" />
+        </marker>
+      </defs>
+      <rect x="112" y="6" width="96" height="26" rx="5" />
+      <text x="160" y="19">FSM controller</text>
+      <path className="wire ctl" d="M136 32V58M184 32V58" />
+      <text x="34" y="66" className="small">AXI-Stream</text>
+      <text x="34" y="80" className="small">in</text>
+      <path className="wire" d="M8 92H96" markerEnd="url(#arrow-conv)" />
+      <rect x="98" y="58" width="58" height="24" rx="4" />
+      <text x="127" y="70">Buffer A</text>
+      <rect x="98" y="88" width="58" height="24" rx="4" />
+      <text x="127" y="100">Buffer B</text>
+      <path className="wire" d="M156 85H172" markerEnd="url(#arrow-conv)" />
+      <rect x="174" y="62" width="70" height="46" rx="5" className="hot" />
+      <text x="209" y="78">Pipelined</text>
+      <text x="209" y="93">MAC</text>
+      <path className="wire" d="M244 85H312" markerEnd="url(#arrow-conv)" />
+      <text x="286" y="66" className="small">AXI-Stream</text>
+      <text x="286" y="80" className="small">out</text>
+    </svg>
+  )
+}
+
+function ChatDiagram() {
+  return (
+    <svg className="diagram" viewBox="0 0 320 128" role="img" aria-label="Diagram: 203 family recipes train a QLoRA fine-tune of Mistral-7B that scores 68.0 percent, while retrieval on the base model scores 96.1 percent">
+      <defs>
+        <marker id="arrow-chat" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 8 4 0 8z" />
+        </marker>
+      </defs>
+      <rect x="6" y="44" width="80" height="40" rx="5" />
+      <text x="46" y="58">203 family</text>
+      <text x="46" y="72">recipes</text>
+      <path className="wire" d="M86 56C100 56 100 30 116 30" markerEnd="url(#arrow-chat)" />
+      <path className="wire" d="M86 72C100 72 100 98 116 98" markerEnd="url(#arrow-chat)" />
+      <rect x="118" y="12" width="118" height="36" rx="5" />
+      <text x="177" y="24">QLoRA fine-tune</text>
+      <text x="177" y="38" className="small">Mistral-7B</text>
+      <rect x="118" y="80" width="118" height="36" rx="5" className="hot" />
+      <text x="177" y="92">Retrieval (RAG)</text>
+      <text x="177" y="106" className="small">base model</text>
+      <path className="wire" d="M236 30H256" markerEnd="url(#arrow-chat)" />
+      <path className="wire" d="M236 98H256" markerEnd="url(#arrow-chat)" />
+      <text x="286" y="30" className="score">68.0%</text>
+      <text x="286" y="98" className="score hi">96.1%</text>
+    </svg>
+  )
+}
 
 function panelId(title) {
   return `plan-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
@@ -108,9 +166,13 @@ export default function Projects() {
         {projects.map((project) => (
           <article className="project-card" key={project.title}>
             <div className={`project-visual project-visual--${project.tone}`}>
-              <svg viewBox="0 0 64 64" aria-hidden="true">
-                <path d="m24 20-12 12 12 12M40 20l12 12-12 12M36 14 28 50" />
-              </svg>
+              {project.diagram === 'conv' && <ConvDiagram />}
+              {project.diagram === 'chat' && <ChatDiagram />}
+              {!project.diagram && (
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="m24 20-12 12 12 12M40 20l12 12-12 12M36 14 28 50" />
+                </svg>
+              )}
             </div>
             <div className="project-meta">
               <span className="status-badge">
