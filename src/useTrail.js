@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
+import { layBoard, layGrains, traceCorners, traceX } from './circuit.js'
 import { drawContours } from './contours.js'
 import { createDust } from './dust.js'
 import { createPour } from './pour.js'
 import { createScenery } from './scenery.js'
-import { NIGHTFALL, nightfall, setNight } from './theme.js'
 
 const SINGLE_COLUMN = 640 // below this the timeline is a single column
-const STRIDE = 24 // px between footprints
-const PRINT = 'M-6-1.6a1.7 1.7 0 0 1 3.2 0v3.2a1.7 1.7 0 0 1-3.2 0ZM-1.6-1.9C1-3 6-2.9 6 0S1 3 -1.6 1.9Z'
+const STRETCH = 24 // px of loose grains that show at once
+// The trail is a circuit at the top, by today, and a dusty path at the start.
+const LOOSENS = [0.48, 0.82]
 
 // Position inside the timeline, ignoring the reveal animation's transforms.
 function centerOf(element, root) {
@@ -25,7 +26,8 @@ const SAMPLES = 32 // per bend
 // Every bend starts and ends vertically, so the trail never climbs back up and
 // each height on the page matches exactly one point on it. The samples stand in
 // for getPointAtLength, which is far too slow to call on every frame.
-function createCurve(points) {
+// `looseAt` says how far each height has turned from a trace into a path, 0 to 1.
+function createCurve(points, looseAt) {
   const samples = [{ ...points[0], length: 0 }]
   let d = `M${points[0].x} ${points[0].y}`
 
@@ -35,25 +37,43 @@ function createCurve(points) {
     // Walk up to the flag from the side instead of down through it.
     const c1 = { x: from.x, y: middle }
     const c2 = to.flag ? { x: from.x, y: to.y } : { x: to.x, y: middle }
-    d += `C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${to.x} ${to.y}`
-
-    for (let step = 1; step <= SAMPLES; step += 1) {
-      const t = step / SAMPLES
+    const on = (axis, t) => {
       const u = 1 - t
-      const at = (axis) =>
+      return (
         u * u * u * from[axis] +
         3 * u * u * t * c1[axis] +
         3 * u * t * t * c2[axis] +
         t * t * t * to[axis]
+      )
+    }
+    const steps = Array.from({ length: SAMPLES }, (_, n) => (n + 1) / SAMPLES)
+    if (!to.flag) {
+      // The trace's corners need a sample of their own to stay sharp.
+      traceCorners(from, to).forEach((corner) => {
+        let low = 0
+        let high = 1
+        for (let n = 0; n < 20; n += 1) {
+          const t = (low + high) / 2
+          if (on('y', t) < corner) low = t
+          else high = t
+        }
+        steps.push(high)
+      })
+      steps.sort((a, b) => a - b)
+    }
+
+    steps.forEach((t) => {
       const last = samples.at(-1)
-      const x = at('x')
-      const y = at('y')
+      const y = on('y', t)
+      const loose = to.flag ? 1 : looseAt(y)
+      const x = on('x', t) * loose + traceX(from, to, y) * (1 - loose)
+      d += `L${x.toFixed(2)} ${y.toFixed(2)}`
       samples.push({
         x,
         y,
         length: last.length + Math.hypot(x - last.x, y - last.y),
       })
-    }
+    })
   })
 
   // The point where `key` ('y' or 'length') reaches `value`.
@@ -86,10 +106,14 @@ export function useTrail(ref) {
     const root = ref.current
     const items = [...root.querySelectorAll('.timeline-item')]
     const logos = items.map((item) => item.querySelector('.company-logo'))
-    const path = root.querySelector('.trail-path')
+    const lines = root.querySelectorAll('.trail-line')
     const walked = root.querySelector('.trail-walked')
+    const comet = root.querySelector('.trail-comet')
+    const reach = root.querySelector('#trail-reach rect')
+    const fades = root.querySelectorAll('.trail-map linearGradient')
+    const board = root.querySelector('.trail-board')
     const hiker = root.querySelector('.trail-hiker')
-    const prints = root.querySelector('.trail-prints')
+    const grains = root.querySelector('.trail-grains')
     const contours = root.querySelector('.trail-contours')
     const dust = createDust(root.querySelector('.trail-dust'))
     const scenery = createScenery(root.querySelector('.trail-scenery'))
@@ -107,37 +131,16 @@ export function useTrail(ref) {
     let position = null // where the dot is now, as a height in the trail
     let poured = 0 // how much of the ridge has gathered into the dot, 0 to 1
     let frame = 0
-    let shown = 0 // footprints visible so far
+    let shown = 0 // stretches of grains visible so far
+    let parts = [] // of the circuit, from the top down
+    let looseAt = () => 0
     let mapped = '' // size and theme the contour lines were last drawn for
     let sized = '' // window and hero size the other canvases were set up for
     let spot = null // the dot, relative to the timeline
 
-    // Pairs of boot prints, left and right of the trail, facing along it.
-    const layPrints = () => {
-      const steps = []
-      for (let at = STRIDE; at < curve.total - 10; at += STRIDE) {
-        const a = curve.find('length', at - 1)
-        const b = curve.find('length', at + 1)
-        const angle = Math.atan2(b.y - a.y, b.x - a.x)
-        const side = steps.length % 2 ? 5 : -5
-        const step = document.createElementNS(
-          'http://www.w3.org/2000/svg',
-          'path',
-        )
-        step.setAttribute('d', PRINT)
-        step.setAttribute(
-          'transform',
-          `translate(${a.x - Math.sin(angle) * side} ${a.y + Math.cos(angle) * side}) rotate(${(angle * 180) / Math.PI})`,
-        )
-        steps.push(step)
-      }
-      prints.replaceChildren(...steps)
-      shown = 0
-    }
-
     const drawMap = () => {
-      const { theme, night } = document.documentElement.dataset
-      const key = `${contours.offsetWidth}x${contours.offsetHeight} ${theme} ${night}`
+      const { theme } = document.documentElement.dataset
+      const key = `${contours.offsetWidth}x${contours.offsetHeight} ${theme}`
       if (still || key === mapped) return
       mapped = key
       drawContours(contours)
@@ -148,21 +151,27 @@ export function useTrail(ref) {
       const { length } = point
       spot = point
       walked.style.strokeDasharray = `${length} ${curve.total + 10}`
+      const tail = Math.min(64, length) * poured
+      comet.style.strokeDasharray = `0 ${length - tail} ${tail} ${curve.total + 10}`
+      reach.setAttribute('height', Math.max(0, point.y - start))
       hiker.setAttribute(
         'transform',
         `translate(${point.x} ${point.y}) scale(${poured})`,
       )
 
       const steps = Math.min(
-        prints.children.length,
-        Math.max(0, Math.floor((length - 8) / STRIDE)),
+        grains.children.length,
+        still ? Infinity : Math.max(0, Math.floor((length - 4) / STRETCH)),
       )
       for (; shown < steps; shown += 1) {
-        prints.children[shown].classList.add('is-shown')
+        grains.children[shown].classList.add('is-shown')
       }
       for (; shown > steps; shown -= 1) {
-        prints.children[shown - 1].classList.remove('is-shown')
+        grains.children[shown - 1].classList.remove('is-shown')
       }
+      parts.forEach(({ at, part }) => {
+        part.classList.toggle('is-live', position >= at)
+      })
 
       let nearest = 0
       stops.forEach((y, i) => {
@@ -191,14 +200,10 @@ export function useTrail(ref) {
       const dusk = Math.round((100 * (position - start)) / (end - start))
       const page = document.documentElement
       page.style.setProperty('--dusk', `${dusk}%`)
-      // A little slack, so it doesn't flicker when scrolling around the line.
-      const line = 'night' in page.dataset ? NIGHTFALL - 6 : NIGHTFALL
-      const light = page.dataset.theme !== 'dark'
-      setNight(light && nightfall.allowed && dusk >= line)
       scenery.update({
         shown: poured,
         dusk: dusk / 100,
-        dark: !light || 'night' in page.dataset,
+        dark: page.dataset.theme === 'dark',
         goatNear: Math.min(1, Math.max(0, 1.7 - Math.abs(position - stops[1] - 110) / 100)),
       })
     }
@@ -233,7 +238,8 @@ export function useTrail(ref) {
       dust.kick(
         box.left + spot.x,
         box.top + window.scrollY + spot.y,
-        Math.abs(position - before),
+        // Dust comes off the path, not off the circuit.
+        Math.abs(position - before) * looseAt(position),
         now,
       )
       const dusty = dust.draw(now)
@@ -256,7 +262,7 @@ export function useTrail(ref) {
       const heroEnd = hero.getBoundingClientRect().bottom - box.top
       // Leave the ridge, pass beside the heading, then reach the first logo.
       const points = [{ x: wide ? middle : centers[0].x, y: heroEnd }]
-      if (wide) points.push({ x: middle + 125, y: heroEnd * 0.45 })
+      if (wide) points.push({ x: middle + 88, y: heroEnd * 0.45 })
       centers.forEach((center, i) => {
         points.push(center)
         const next = centers[i + 1] ?? flagBase
@@ -269,13 +275,27 @@ export function useTrail(ref) {
       })
       points.push(flagBase)
 
-      curve = createCurve(points)
-      path.setAttribute('d', curve.d)
-      walked.setAttribute('d', curve.d)
-      layPrints()
       stops = centers.map((center) => center.y)
       start = points[0].y
       end = points.at(-1).y
+      const [from, to] = LOOSENS.map((part) => start + (end - start) * part)
+      looseAt = (y) => {
+        const part = Math.min(1, Math.max(0, (y - from) / (to - from)))
+        return part * part * (3 - 2 * part)
+      }
+      curve = createCurve(points, looseAt)
+      lines.forEach((line) => line.setAttribute('d', curve.d))
+      fades.forEach((fade) => {
+        fade.setAttribute('y1', from)
+        fade.setAttribute('y2', to)
+      })
+      reach.setAttribute('y', start)
+      const vias = points.filter(
+        (point) => !centers.includes(point) && point.y > 0 && !point.flag,
+      )
+      parts = layBoard({ curve, chips: centers, vias, looseAt, group: board })
+      layGrains({ curve, looseAt, stretch: STRETCH, group: grains })
+      shown = 0
       drawMap()
 
       const goal = target()
@@ -330,18 +350,12 @@ export function useTrail(ref) {
     items.forEach((item) => reveal.observe(item))
     window.addEventListener('scroll', onScroll, { passive: true })
     // The canvases take their colors from the theme.
-    let redraw = 0
     const theme = new MutationObserver(() => {
       draw()
-      // At nightfall the colors take a moment to turn.
-      clearTimeout(redraw)
-      redraw = setTimeout(
-        drawMap,
-        document.documentElement.classList.contains('is-turning') ? 750 : 0,
-      )
+      drawMap()
     })
     theme.observe(document.documentElement, {
-      attributeFilter: ['data-theme', 'data-night'],
+      attributeFilter: ['data-theme'],
     })
 
     return () => {
@@ -349,9 +363,7 @@ export function useTrail(ref) {
       reveal.disconnect()
       theme.disconnect()
       cancelAnimationFrame(frame)
-      clearTimeout(redraw)
       scenery.stop()
-      setNight(false)
       window.removeEventListener('scroll', onScroll)
       document.documentElement.style.removeProperty('--dusk')
     }

@@ -32,6 +32,17 @@
           ? stored === 'dark'
           : window.matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+
+        // The opening plays when Home is loaded, but not on the way back to it.
+        const [entry] = performance.getEntriesByType('navigation')
+        if (
+          location.pathname === '/' &&
+          !location.hash &&
+          entry?.type !== 'back_forward' &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('is-intro')
+        }
       })()
     </script>
   </head>

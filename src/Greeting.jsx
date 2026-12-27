@@ -9,7 +9,7 @@ const variants = [
 
 const HOLD_MS = 5000
 
-export default function Greeting() {
+export default function Greeting({ paused }) {
   const [index, setIndex] = useState(0)
   const [hovered, setHovered] = useState(false)
   // A click hands control to the visitor, so stop cycling underneath them.
@@ -19,7 +19,7 @@ export default function Greeting() {
   const shown = useRef(0)
 
   useEffect(() => {
-    if (hovered || manual) return undefined
+    if (paused || hovered || manual) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return undefined
     }
@@ -29,7 +29,7 @@ export default function Greeting() {
     }, HOLD_MS)
 
     return () => clearInterval(id)
-  }, [hovered, manual])
+  }, [paused, hovered, manual])
 
   useEffect(() => {
     const last = shown.current

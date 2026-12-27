@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import Compass from '../Compass.jsx'
 import Greeting from '../Greeting.jsx'
 import { startTime } from '../daylight.js'
@@ -20,6 +21,7 @@ const HeroRidge = lazy(() => import('../HeroRidge.jsx'))
 const trek = getAlbum(timeline.find((item) => item.album).album).photos
 
 export default function Home() {
+  const { intro } = useOutletContext()
   const trailRef = useRef(null)
   const sectionRef = useRef(null)
   const [scrolled, setScrolled] = useState(false)
@@ -91,12 +93,15 @@ export default function Home() {
         <Sky onTime={setTime} />
         <div className="hero-ridge" aria-hidden="true">
           <Suspense fallback={null}>
-            <HeroRidge
-              range={range}
-              time={time}
-              calm={place !== null || planted !== null}
-              onReady={onRidge}
-            />
+            {/* Starting it is heavy, so it waits until the opening is still. */}
+            {intro !== 'arriving' && (
+              <HeroRidge
+                range={range}
+                time={time}
+                calm={place !== null || planted !== null}
+                onReady={onRidge}
+              />
+            )}
           </Suspense>
         </div>
         <canvas className="hero-pour" aria-hidden="true" />
@@ -119,7 +124,7 @@ export default function Home() {
           />
         )}
         <h1>
-          <Greeting />
+          <Greeting paused={intro !== null} />
         </h1>
         <p>
           I&apos;m an electrical engineering master&apos;s student at Stony
@@ -173,9 +178,33 @@ export default function Home() {
           <canvas className="trail-scenery" aria-hidden="true" />
           <canvas className="trail-dust" aria-hidden="true" />
           <svg className="trail-map" aria-hidden="true" focusable="false">
-            <path className="trail-path" />
-            <path className="trail-walked" />
-            <g className="trail-prints" />
+            <defs>
+              {/* The trace fades out where the trail turns to dust. */}
+              {['idle', 'live', 'loose'].map((name) => (
+                <linearGradient
+                  key={name}
+                  id={`trail-${name}`}
+                  gradientUnits="userSpaceOnUse"
+                  x1="0"
+                  x2="0"
+                >
+                  <stop offset="0" />
+                  <stop offset="1" />
+                </linearGradient>
+              ))}
+              <clipPath id="trail-reach">
+                <rect x="-2000" width="5000" height="0" />
+              </clipPath>
+            </defs>
+            <path className="trail-line trail-path" />
+            <path className="trail-line trail-trace" />
+            <path className="trail-line trail-walked" />
+            <g className="trail-board" />
+            <g className="trail-grains" />
+            <g clipPath="url(#trail-reach)">
+              <path className="trail-line trail-signal" />
+            </g>
+            <path className="trail-line trail-comet" />
             <g className="trail-hiker">
               <circle className="trail-glow" r="15" />
               <circle className="trail-dot" r="6" />

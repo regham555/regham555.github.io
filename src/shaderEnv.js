@@ -4,16 +4,13 @@ function subscribeTheme(onChange) {
   const observer = new MutationObserver(onChange)
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme', 'data-night'],
+    attributeFilter: ['data-theme'],
   })
   return () => observer.disconnect()
 }
 
 const isDark = () => document.documentElement.dataset.theme === 'dark'
 
-const isNight = () => 'night' in document.documentElement.dataset
-
-export const useNight = () => useSyncExternalStore(subscribeTheme, isNight)
 export const useDark = () => useSyncExternalStore(subscribeTheme, isDark)
 
 const media = (text) => {

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   NavLink,
   Outlet,
@@ -6,6 +6,8 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom'
+import Intro from './Intro.jsx'
+import Menu from './Menu.jsx'
 import Sky from './Sky.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import Home from './pages/Home.jsx'
@@ -18,6 +20,13 @@ const SKY_PAGES = /^\/(projects|contact)\/?$/
 
 function Layout() {
   const location = useLocation()
+  // 'arriving' until the name rests on screen, 'resting' until it lands.
+  const [intro, setIntro] = useState(() =>
+    // Set in index.html, so the page is black from its first paint.
+    document.documentElement.classList.contains('is-intro') ? 'arriving' : null,
+  )
+  const restIntro = useCallback(() => setIntro('resting'), [])
+  const endIntro = useCallback(() => setIntro(null), [])
 
   useEffect(() => {
     if (location.hash) {
@@ -33,6 +42,7 @@ function Layout() {
 
   return (
     <>
+      {intro && <Intro onRest={restIntro} onDone={endIntro} />}
       {SKY_PAGES.test(location.pathname) && <Sky page />}
       <div className="shell">
         <header className="top">
@@ -40,31 +50,13 @@ function Layout() {
             Ram Ghimire
           </NavLink>
           <div className="top-right">
-            <nav className="tabs" aria-label="Primary">
-              <a
-                className="tab"
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Resume
-              </a>
-              <NavLink to="/projects" className="tab">
-                Work
-              </NavLink>
-              <NavLink to="/photos" className="tab">
-                Photography
-              </NavLink>
-              <NavLink to="/contact" className="tab">
-                Contact
-              </NavLink>
-            </nav>
             <ThemeToggle />
+            <Menu />
           </div>
         </header>
         <main>
           <div className="page-frame">
-            <Outlet />
+            <Outlet context={{ intro }} />
           </div>
         </main>
       </div>

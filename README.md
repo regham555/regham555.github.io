@@ -37,8 +37,10 @@ Live at [regham555.github.io](https://regham555.github.io/).
 ### Experience: the trail
 
 - **Ridge to trail.** Scrolling pours grains from the ridge into a single dot,
-  which then walks a winding path through each job, leaving footprints and dust.
-  (`useTrail.js`, `pour.js`, `dust.js`)
+  which then travels through each job as a signal on a circuit board. Logos are
+  chips with pins, and traces and vias light up as it passes. Further down, by
+  the earliest jobs, the trace comes apart into a dusty mountain path.
+  (`useTrail.js`, `circuit.js`, `pour.js`, `dust.js`)
 - **Fast path following.** The curve is sampled once and searched with a binary
   search, avoiding slow `getPointAtLength` calls on every frame.
 - **Generated contour map.** The background map lines are drawn from noise with
@@ -50,9 +52,6 @@ Live at [regham555.github.io](https://regham555.github.io/).
   (`scenery.js`)
 - **Job sketches.** A small SVG drawing for each job draws itself on arrival.
   (`Sketch.jsx`)
-- **Nightfall.** Part of the way down, a light page fades to night using
-  registered CSS color properties, with stars, fireflies and a campfire.
-  (`theme.js`, `scenery.js`)
 - **Compass.** At the end of the trail, its needle follows the cursor and its
   points link to the other pages. (`Compass.jsx`)
 
