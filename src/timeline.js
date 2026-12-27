@@ -43,7 +43,7 @@ const entries = [
   },
   {
     company: 'Outlier AI',
-    role: 'AI Coding Evaluator (RLHF)',
+    role: 'AI Coding Evaluator (RLHF), Part-time',
     start: '2023-09',
     end: '2025-01',
     logo: '/logos/outlier.svg',
@@ -54,7 +54,7 @@ const entries = [
   {
     company: 'Alfa Insurance',
     role: 'Software Engineer',
-    start: '2023-04',
+    start: '2023-02',
     end: '2025-01',
     logo: '/logos/alfa.png',
     note: 'Replaced a legacy batch process with a real-time streaming pipeline.',
@@ -74,7 +74,7 @@ const entries = [
   {
     company: 'FIS Global',
     role: 'Software Engineer',
-    start: '2021-09',
+    start: '2021-07',
     end: '2022-12',
     logo: '/logos/fis.png',
     note: 'Built REST APIs serving over a million users on banking platforms.',

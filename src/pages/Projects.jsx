@@ -2,20 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 
 const projects = [
   {
-    title: 'AI Engineering Project',
-    description:
-      'An applied AI build focused on measurable evaluation and dependable model behavior.',
-    tags: ['Python', 'Model evaluation', 'Deep learning'],
-    date: 'Sep 2026 – Present',
-    codeUrl: 'https://github.com/regham555?tab=repositories',
-    tone: 'ai',
-    plan: [
-      'Write the evaluation criteria before the model, so results stay measurable.',
-      'Train a baseline first, then improve against a fixed held-out set.',
-      'Report failure cases next to the accuracy numbers.',
-    ],
-  },
-  {
     title: '2D Convolution Accelerator',
     description:
       'A parameterized 2D convolution accelerator in SystemVerilog, with an FSM controller, a pipelined MAC, ping-pong input buffers and AXI-Stream interfaces.',
@@ -40,17 +26,17 @@ const projects = [
     ],
   },
   {
-    title: 'Data Engineering Project',
+    title: 'AI Engineering Project',
     description:
-      'A reproducible pipeline for turning raw data into validated, useful information.',
-    tags: ['SQL', 'Data pipelines', 'Cloud'],
-    date: 'Scheduled 2027',
+      'An applied AI build focused on measurable evaluation and dependable model behavior.',
+    tags: ['Python', 'Model evaluation', 'Deep learning'],
+    date: 'Sep 2026 – Present',
     codeUrl: 'https://github.com/regham555?tab=repositories',
-    tone: 'data',
+    tone: 'ai',
     plan: [
-      'Validate raw data before anything downstream is allowed to read it.',
-      'Keep every run reproducible from a clean checkout.',
-      'Fail loudly on schema drift rather than dropping rows quietly.',
+      'Write the evaluation criteria before the model, so results stay measurable.',
+      'Train a baseline first, then improve against a fixed held-out set.',
+      'Report failure cases next to the accuracy numbers.',
     ],
   },
 ]
