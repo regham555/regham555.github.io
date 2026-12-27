@@ -18,8 +18,9 @@ Live at [regham555.github.io](https://regham555.github.io/).
 - **Flags you can plant.** A click on the ridge is matched to the nearest point
   of the terrain. A dotted trail follows the ground between flags, which are
   saved in `localStorage`. (`HeroFlags.jsx`, `flags.js`)
-- **Melting greeting.** An animated SVG filter melts the greeting between
-  English, Spanish and Hindi. (`Greeting.jsx`)
+- **Dust greeting.** The greeting breaks into dots that blow away on the wind
+  while the next language settles into place: English, Spanish and Hindi.
+  (`Greeting.jsx`, `greetingDust.js`)
 
 ### Day and night: Home, Work and Contact
 

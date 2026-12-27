@@ -254,42 +254,53 @@ h1 {
   outline-offset: 8px;
 }
 
+/* One line in every language, down to the narrowest phones: the longest is
+   just under 10em wide. */
 .greeting-slot {
+  position: relative;
   display: grid;
-}
-
-.greeting-filter {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+  font-size: min(1em, calc((100vw - 40px) / 10));
+  white-space: nowrap;
 }
 
 .greeting {
   grid-area: 1 / 1;
-  justify-self: start;
+  place-self: center start;
   opacity: 0;
-  transform: translateY(0.14em);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease;
+  transition: opacity 0.12s linear;
 }
 
-.greeting.is-active {
-  opacity: 1;
-  transform: none;
-}
-
-.word[lang="hi"] {
+.greeting[lang="hi"] {
   font-family: "Tiro Devanagari Hindi", Fraunces, Georgia, serif;
   font-size: 0.86em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .greeting {
-    transform: none;
-    transition: opacity 0.2s linear;
-  }
+.greeting.is-active {
+  opacity: 1;
+  transition-duration: 0.3s;
+}
+
+.greeting-slot.is-dust .greeting {
+  opacity: 0;
+}
+
+/* Room around the words for the dots to drift; never wider than the page. */
+.greeting-dust {
+  position: absolute;
+  top: -40px;
+  left: max(-60px, 50% - 50vw);
+  width: min(100% + 240px, 100vw);
+  height: calc(100% + 190px);
+  color: var(--ink);
+  opacity: 0;
+  /* The dots thin out as the real letters come up under them. */
+  transition: opacity 0.2s linear 0.15s;
+  pointer-events: none;
+}
+
+.is-dust .greeting-dust {
+  opacity: 1;
+  transition: none;
 }
 
 .intro p,
@@ -1332,7 +1343,6 @@ h1 {
 
 .compass-needle {
   transform: rotate(var(--turn, 0deg));
-  transition: transform 0.25s ease-out;
 }
 
 .compass-north {
@@ -2350,7 +2360,6 @@ h1 {
   .hero-next,
   .hero-peaks,
   .hero-flags,
-  .compass-needle,
   .peak,
   .peak-card,
   .fold,
