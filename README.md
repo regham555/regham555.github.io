@@ -42,6 +42,14 @@ Live at [regham555.github.io](https://regham555.github.io/).
   marching squares. (`contours.js`)
 - **Dusk while scrolling.** The page color deepens with progress along the trail,
   using a CSS variable and `color-mix()`.
+- **Landscape in the margins.** Dotted peaks, pines, a flowing river and hills
+  drift past at different speeds, and a goat looks up as the dot goes by.
+  (`scenery.js`)
+- **Job sketches.** A small SVG drawing for each job draws itself on arrival.
+  (`Sketch.jsx`)
+- **Nightfall.** Part of the way down, a light page fades to night using
+  registered CSS color properties, with stars, fireflies and a campfire.
+  (`theme.js`, `scenery.js`)
 - **Compass.** At the end of the trail, its needle follows the cursor and its
   points link to the other pages. (`Compass.jsx`)
 

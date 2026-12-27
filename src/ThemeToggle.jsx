@@ -1,8 +1,10 @@
-import { useDark } from './shaderEnv.js'
+import { useDark, useNight } from './shaderEnv.js'
 import { setTheme } from './theme.js'
 
 export default function ThemeToggle() {
-  const theme = useDark() ? 'dark' : 'light'
+  const dark = useDark()
+  const night = useNight()
+  const theme = dark || night ? 'dark' : 'light'
   const next = theme === 'dark' ? 'light' : 'dark'
 
   return (

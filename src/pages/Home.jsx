@@ -171,6 +171,7 @@ export default function Home() {
         <h2 id="timeline-heading">Experience</h2>
         <div className="trail" ref={trailRef}>
           <canvas className="trail-contours" aria-hidden="true" />
+          <canvas className="trail-scenery" aria-hidden="true" />
           <canvas className="trail-dust" aria-hidden="true" />
           <svg className="trail-map" aria-hidden="true" focusable="false">
             <path className="trail-path" />

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
+import Sketch from './Sketch.jsx'
 
 const isPage = (href) =>
   href.startsWith('/') && !href.toLowerCase().endsWith('.pdf')
@@ -60,6 +61,7 @@ export default function TimelineEntry({ item, photos, onOpenPhoto }) {
           )}
         </p>
       )}
+      {item.sketch && <Sketch name={item.sketch} />}
       {photos && (
         <div className="timeline-photos">
           {photos.map(({ photo, index }) => (

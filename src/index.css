@@ -1,3 +1,50 @@
+/* Registered as colors, so nightfall on the trail can fade between them. */
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f3ecdf;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c1712;
+}
+
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5c5348;
+}
+
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d4c8b4;
+}
+
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9c3d2e;
+}
+
+@property --well {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #eadfcf;
+}
+
+:root.is-turning {
+  transition:
+    --paper 0.7s ease,
+    --ink 0.7s ease,
+    --muted 0.7s ease,
+    --line 0.7s ease,
+    --accent 0.7s ease,
+    --well 0.7s ease;
+}
+
 :root {
   --paper: #f3ecdf;
   --ink: #1c1712;
@@ -10,7 +57,7 @@
   --tab-gap: 1.75rem;
 }
 
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], [data-night]) {
   --paper: #17130e;
   --ink: #efe6d7;
   --muted: #a7998a;
@@ -636,7 +683,7 @@ h1 {
   --paper: color-mix(in srgb, #ead6b8 var(--dusk, 0%), #f3ecdf);
 }
 
-:root[data-theme="dark"]:has(.home) {
+:root:is([data-theme="dark"], [data-night]):has(.home) {
   --paper: color-mix(in srgb, #0c0f18 var(--dusk, 0%), #17130e);
 }
 
@@ -1140,6 +1187,17 @@ h1 {
   pointer-events: none;
 }
 
+/* Dotted land in the margins, behind the text like the map. */
+.trail-scenery {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
 .trail-dust {
   position: fixed;
   top: 0;
@@ -1605,6 +1663,79 @@ h1 {
 }
 
 /* Fills the side of the career break that has no dates. */
+/* Sits under the date, on the side the entry leaves empty. */
+.sketch {
+  grid-row: 1;
+  width: 190px;
+  max-width: 100%;
+  margin-top: 2.9rem;
+  overflow: visible;
+  color: var(--muted);
+}
+
+.timeline-item:nth-child(odd) .sketch {
+  grid-column: 3;
+  margin-left: 1.75rem;
+}
+
+.timeline-item:nth-child(even) .sketch {
+  grid-column: 1;
+  justify-self: end;
+  margin-right: 1.75rem;
+}
+
+.sketch path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.sketch text {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.sketch .sketch-accent {
+  color: var(--accent);
+}
+
+/* Data moving through the pipeline. */
+.sketch .sketch-flow {
+  color: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 0 14;
+  animation: sketch-flow 0.9s linear infinite;
+}
+
+@keyframes sketch-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.trail.is-enhanced .sketch path:not(.sketch-flow) {
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 1.3s ease 0.25s,
+    opacity 0.2s ease 0.25s;
+}
+
+.trail.is-enhanced .sketch :is(text, .sketch-flow) {
+  opacity: 0;
+  transition: opacity 0.6s ease 1.2s;
+}
+
+.trail.is-enhanced .is-arrived .sketch :is(path, text) {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
 .timeline-photos {
   grid-column: 1;
   grid-row: 1;
@@ -2088,7 +2219,8 @@ h1 {
   }
 
   .sky-hint,
-  .peak-name {
+  .peak-name,
+  .sketch {
     display: none;
   }
 
@@ -2227,12 +2359,14 @@ h1 {
 
   .trail-hiker,
   .trail-contours,
+  .trail-scenery,
   .trail-dust,
   .hero-pour {
     display: none;
   }
 
   .lightbox,
+  .sketch .sketch-flow,
   .flag,
   .peak-card {
     animation: none;

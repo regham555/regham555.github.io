@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { drawContours } from './contours.js'
 import { createDust } from './dust.js'
 import { createPour } from './pour.js'
+import { createScenery } from './scenery.js'
+import { NIGHTFALL, nightfall, setNight } from './theme.js'
 
 const SINGLE_COLUMN = 640 // below this the timeline is a single column
 const STRIDE = 24 // px between footprints
@@ -90,6 +92,7 @@ export function useTrail(ref) {
     const prints = root.querySelector('.trail-prints')
     const contours = root.querySelector('.trail-contours')
     const dust = createDust(root.querySelector('.trail-dust'))
+    const scenery = createScenery(root.querySelector('.trail-scenery'))
     const finish = root.querySelector('.trail-end')
     const flag = root.querySelector('.trail-flag')
     const hero = document.querySelector('.hero')
@@ -133,8 +136,8 @@ export function useTrail(ref) {
     }
 
     const drawMap = () => {
-      const theme = document.documentElement.dataset.theme
-      const key = `${contours.offsetWidth}x${contours.offsetHeight} ${theme}`
+      const { theme, night } = document.documentElement.dataset
+      const key = `${contours.offsetWidth}x${contours.offsetHeight} ${theme} ${night}`
       if (still || key === mapped) return
       mapped = key
       drawContours(contours)
@@ -186,7 +189,18 @@ export function useTrail(ref) {
       contours.style.transform = `translateY(${-Math.min(180, window.scrollY * 0.07)}px)`
       // The page's background deepens along the trail, see `--dusk` in the CSS.
       const dusk = Math.round((100 * (position - start)) / (end - start))
-      document.documentElement.style.setProperty('--dusk', `${dusk}%`)
+      const page = document.documentElement
+      page.style.setProperty('--dusk', `${dusk}%`)
+      // A little slack, so it doesn't flicker when scrolling around the line.
+      const line = 'night' in page.dataset ? NIGHTFALL - 6 : NIGHTFALL
+      const light = page.dataset.theme !== 'dark'
+      setNight(light && nightfall.allowed && dusk >= line)
+      scenery.update({
+        shown: poured,
+        dusk: dusk / 100,
+        dark: !light || 'night' in page.dataset,
+        goatNear: Math.min(1, Math.max(0, 1.7 - Math.abs(position - stops[1] - 110) / 100)),
+      })
     }
 
     // The ridge pours while the start of the trail rises to the marker; from
@@ -269,6 +283,21 @@ export function useTrail(ref) {
       poured = still ? 1 : goal.poured
       // Opening an entry changes the trail but not the canvases.
       const size = `${window.innerWidth}x${window.innerHeight} ${hero.offsetHeight}`
+      const text = root.getBoundingClientRect()
+      const top = text.top + window.scrollY
+      if (!still) {
+        scenery.layout({
+          left: text.left,
+          right: text.right,
+          start: top + start,
+          end: top + end,
+          goat: top + stops[1] + 150,
+          fire: {
+            x: wide ? text.left + flagBase.x + 130 : text.right - 34,
+            y: top + flagBase.y,
+          },
+        })
+      }
       if (size !== sized) {
         sized = size
         dust.layout()
@@ -301,17 +330,28 @@ export function useTrail(ref) {
     items.forEach((item) => reveal.observe(item))
     window.addEventListener('scroll', onScroll, { passive: true })
     // The canvases take their colors from the theme.
+    let redraw = 0
     const theme = new MutationObserver(() => {
-      drawMap()
       draw()
+      // At nightfall the colors take a moment to turn.
+      clearTimeout(redraw)
+      redraw = setTimeout(
+        drawMap,
+        document.documentElement.classList.contains('is-turning') ? 750 : 0,
+      )
     })
-    theme.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+    theme.observe(document.documentElement, {
+      attributeFilter: ['data-theme', 'data-night'],
+    })
 
     return () => {
       resize.disconnect()
       reveal.disconnect()
       theme.disconnect()
       cancelAnimationFrame(frame)
+      clearTimeout(redraw)
+      scenery.stop()
+      setNight(false)
       window.removeEventListener('scroll', onScroll)
       document.documentElement.style.removeProperty('--dusk')
     }

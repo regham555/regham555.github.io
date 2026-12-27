@@ -27,6 +27,7 @@ const entries = [
     start: '2026-08',
     end: 'present',
     logo: '/logos/sbu.png',
+    sketch: 'chip',
     url: 'https://www.stonybrook.edu/',
     roleUrl:
       'https://www.stonybrook.edu/electrical/academics/graduate/electrical-engineering-ms-phd.html',
@@ -53,6 +54,7 @@ const entries = [
     start: '2023-09',
     end: '2025-01',
     logo: '/logos/outlier.svg',
+    sketch: 'review',
     note: 'Scored and corrected model outputs against accuracy criteria, reducing error rates.',
     stack: ['RLHF', 'Model evaluation'],
     url: 'https://outlier.ai/',
@@ -63,6 +65,7 @@ const entries = [
     start: '2023-02',
     end: '2025-01',
     logo: '/logos/alfa.png',
+    sketch: 'pipeline',
     note: 'Replaced a legacy batch process with a real-time streaming pipeline.',
     details: [
       'Architected and implemented a real-time data processing pipeline using Kafka Streams, replacing a legacy batch process while maintaining continuous integration and deployment.',
@@ -77,6 +80,7 @@ const entries = [
     start: '2022-08',
     end: '2023-02',
     logo: '/logos/teals.svg',
+    sketch: 'blocks',
     note: 'Taught intro computer science to 70+ high school students through project-based learning.',
     stack: ['Python', 'Snap'],
     url: 'https://www.microsoft.com/en-us/teals',
@@ -87,6 +91,7 @@ const entries = [
     start: '2021-07',
     end: '2022-12',
     logo: '/logos/fis.png',
+    sketch: 'api',
     note: 'Built REST APIs serving over a million users on banking platforms.',
     details: [
       'Architected and developed REST APIs using Spring Boot and Angular, serving over 1 million users.',
@@ -102,6 +107,7 @@ const entries = [
     start: '2021-01',
     end: '2021-05',
     logo: '/logos/hcltech.jpg',
+    sketch: 'bytes',
     note: 'Built an internal tool that automated IBM mainframe EBCDIC-to-ASCII file conversion.',
     details: [
       'Developed an internal tool to automate conversion of IBM mainframe EBCDIC-encoded files to ASCII format.',
@@ -116,6 +122,7 @@ const entries = [
     start: '2020-08',
     end: '2021-05',
     logo: '/logos/asu.png',
+    sketch: 'lab',
     note: 'Troubleshot hardware, software, and network issues in a busy academic computer lab.',
     stack: ['Hardware', 'Software', 'Networking'],
     url: 'https://www.lib.alasu.edu/',
@@ -126,6 +133,7 @@ const entries = [
     start: '2019-10',
     end: '2021-05',
     logo: '/logos/asu.png',
+    sketch: 'chart',
     note: 'Analyzed three decades of AQI data for trends, and presented the findings as a conference poster.',
     details: [
       'Analyzed three decades of spatio-temporal Air Quality Index (AQI) data using machine learning algorithms to identify trends and patterns, building visualizations in Tableau and R.',
@@ -144,6 +152,7 @@ const entries = [
     start: '2018-01',
     end: '2021-05',
     logo: '/logos/asu.png',
+    sketch: 'tree',
     url: 'https://www.alasu.edu/',
     roleUrl:
       'https://www.alasu.edu/academics/programs-majors/programs/BS-Computer-Science.php',
