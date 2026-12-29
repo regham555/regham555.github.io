@@ -16,18 +16,19 @@ const rgb = (hex) =>
 const mix = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t)
 
 // [time, horizon, horizon strength, glow, glow strength, ridge valley, peak, snow]
+// The sky only hints at the hour. The ridge is shown in gray, see `.hero-canvas`.
 const KEYS = [
-  [0, '#e8966e', 0.42, '#ffbe8c', 0.55, '#4a1c20', '#d67558', '#ea9474'],
-  [REST, '#ecb28c', 0.24, '#fac896', 0.42, '#401a12', '#cc6f55', '#e38d6e'],
-  [0.4, '#b0cdd6', 0.36, '#ffe2aa', 0.4, '#3a2018', '#c67a5c', '#df9676'],
-  [0.65, '#b9ced0', 0.34, '#ffdc9c', 0.42, '#3e1f16', '#ca7355', '#e19070'],
-  [0.86, '#e07846', 0.42, '#f08c50', 0.5, '#451622', '#d2603f', '#ec8450'],
-  [0.999, '#a8463c', 0.48, '#d25032', 0.55, '#3b1428', '#c24e3c', '#e06a45'],
-  [1, '#5a3246', 0.5, '#c8beaa', 0.12, '#5a2430', '#d98a78', '#f0c8b4'],
-  [1 + REST, '#2c3660', 0.42, '#d6d0be', 0.16, '#6b2a1d', '#f0a585', '#f7e3cf'],
-  [1.5, '#1e2c5c', 0.55, '#c8d7f0', 0.2, '#4a3044', '#cfa0a0', '#eef0f6'],
-  [1.85, '#463c6e', 0.5, '#d2cdd7', 0.16, '#5a2c40', '#dc9a90', '#f4e2dc'],
-  [2, '#96505a', 0.45, '#e6b496', 0.16, '#6b2a28', '#ef9c7c', '#f9d8c0'],
+  [0, '#d9d3c4', 0.3, '#ece3cf', 0.35, '#4a1c20', '#d67558', '#ea9474'],
+  [REST, '#d5dace', 0.28, '#e9e8d8', 0.35, '#401a12', '#cc6f55', '#e38d6e'],
+  [0.4, '#cfd8d2', 0.3, '#eeeedd', 0.35, '#3a2018', '#c67a5c', '#df9676'],
+  [0.65, '#d0d8d0', 0.3, '#edeada', 0.35, '#3e1f16', '#ca7355', '#e19070'],
+  [0.86, '#d3cbb8', 0.34, '#e6d7b8', 0.4, '#451622', '#d2603f', '#ec8450'],
+  [0.999, '#c4b5a2', 0.38, '#d8bf9c', 0.4, '#3b1428', '#c24e3c', '#e06a45'],
+  [1, '#2a302b', 0.4, '#c8cec4', 0.07, '#5a2430', '#d98a78', '#f0c8b4'],
+  [1 + REST, '#1e2622', 0.4, '#ced6cc', 0.08, '#6b2a1d', '#f0a585', '#f7e3cf'],
+  [1.5, '#18211f', 0.5, '#ced8d6', 0.1, '#4a3044', '#cfa0a0', '#eef0f6'],
+  [1.85, '#232b28', 0.45, '#d0d5ce', 0.08, '#5a2c40', '#dc9a90', '#f4e2dc'],
+  [2, '#343530', 0.4, '#dcd8c8', 0.08, '#6b2a28', '#ef9c7c', '#f9d8c0'],
 ].map(([time, horizon, haze, glow, shine, valley, peak, snow]) => ({
   time,
   horizon: rgb(horizon),

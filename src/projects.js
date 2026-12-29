@@ -1,3 +1,6 @@
+export const slugOf = (title) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+
 export const projects = [
   {
     title: '2D Convolution Accelerator',
@@ -8,6 +11,15 @@ export const projects = [
     status: 'Complete',
     tone: 'systems',
     diagram: 'conv',
+    // Shown on Home. The numbers come from `plan` below.
+    feature: {
+      line: 'Designed in SystemVerilog, verified in Questa and synthesized with Synopsys Design Compiler.',
+      results: [
+        ['Up to 36%', 'shorter clock period after retiming'],
+        ['About 29%', 'less execution time at 24 bits'],
+        ['0 errors', 'in 10,000 constrained-random tests per run'],
+      ],
+    },
     plan: [
       'Passed 10,000 constrained-random tests per run in Questa with 0 errors at 12, 18 and 24-bit widths.',
       'Debugged stride and handshake bugs from simulation logs and waveforms, and extended the course-provided testbench to measure per-convolution delay.',

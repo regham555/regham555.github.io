@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import Compass from '../Compass.jsx'
+import Featured from '../Featured.jsx'
 import Greeting from '../Greeting.jsx'
 import { startTime } from '../daylight.js'
 import { useFlags } from '../flags.js'
@@ -23,7 +23,7 @@ const trek = getAlbum(timeline.find((item) => item.album).album).photos
 export default function Home() {
   const { intro } = useOutletContext()
   const trailRef = useRef(null)
-  const sectionRef = useRef(null)
+  const workRef = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   const [photoAt, setPhotoAt] = useState(null)
   const small = useSmallScreen()
@@ -140,9 +140,9 @@ export default function Home() {
           <button
             type="button"
             className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
-            onClick={() => sectionRef.current.scrollIntoView()}
+            onClick={() => workRef.current.scrollIntoView()}
           >
-            Experience <span aria-hidden="true">↓</span>
+            See my work <span aria-hidden="true">↓</span>
           </button>
           {ridgeUp && (
             <button
@@ -167,11 +167,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        className="timeline-section"
-        aria-labelledby="timeline-heading"
-        ref={sectionRef}
-      >
+      <div className="featured-frame" ref={workRef}>
+        <Featured />
+      </div>
+
+      <section className="timeline-section" aria-labelledby="timeline-heading">
         <h2 id="timeline-heading">Experience</h2>
         <div className="trail" ref={trailRef}>
           <canvas className="trail-contours" aria-hidden="true" />
@@ -232,7 +232,6 @@ export default function Home() {
             </div>
             <div className="trail-end-copy">
               <p className="trail-end-title">Where it started</p>
-              <Compass />
             </div>
           </div>
         </div>

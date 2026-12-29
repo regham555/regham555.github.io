@@ -120,6 +120,7 @@ export function useTrail(ref) {
     const finish = root.querySelector('.trail-end')
     const flag = root.querySelector('.trail-flag')
     const hero = document.querySelector('.hero')
+    const featured = document.querySelector('.featured')
     const ridge = hero.querySelector('.hero-ridge')
     const pour = createPour(hero.querySelector('.hero-pour'))
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -252,6 +253,8 @@ export function useTrail(ref) {
     }
 
     const layout = () => {
+      // The observer can report once more while the page is being left.
+      if (!root.isConnected) return
       const wide = window.innerWidth > SINGLE_COLUMN
       const centers = logos.map((logo) => centerOf(logo, root))
       const middle = root.offsetWidth / 2
@@ -260,9 +263,12 @@ export function useTrail(ref) {
       flagBase.flag = true
       const box = root.getBoundingClientRect()
       const heroEnd = hero.getBoundingClientRect().bottom - box.top
-      // Leave the ridge, pass beside the heading, then reach the first logo.
-      const points = [{ x: wide ? middle : centers[0].x, y: heroEnd }]
-      if (wide) points.push({ x: middle + 88, y: heroEnd * 0.45 })
+      const cardEnd = featured.getBoundingClientRect().bottom - box.top
+      // Leave the ridge, run behind the featured project, pass beside the
+      // heading, then reach the first logo.
+      const first = wide ? middle : centers[0].x
+      const points = [{ x: first, y: heroEnd }, { x: first, y: cardEnd }]
+      if (wide) points.push({ x: middle + 88, y: cardEnd * 0.45 })
       centers.forEach((center, i) => {
         points.push(center)
         const next = centers[i + 1] ?? flagBase

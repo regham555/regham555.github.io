@@ -36,6 +36,8 @@ Live at [regham555.github.io](https://regham555.github.io/).
 
 ### Experience: the trail
 
+- **Featured project.** The trace runs from the ridge into the project card and
+  out of it again, like a chip on the board. (`Featured.jsx`)
 - **Ridge to trail.** Scrolling pours grains from the ridge into a single dot,
   which then travels through each job as a signal on a circuit board. Logos are
   chips with pins, and traces and vias light up as it passes. Further down, by
@@ -52,11 +54,11 @@ Live at [regham555.github.io](https://regham555.github.io/).
   (`scenery.js`)
 - **Job sketches.** A small SVG drawing for each job draws itself on arrival.
   (`Sketch.jsx`)
-- **Compass.** At the end of the trail, its needle follows the cursor and its
-  points link to the other pages. (`Compass.jsx`)
 
 ### Photography
 
+- **Exploding grid.** Each album opens as a grid. Scrolling grows its cover until
+  it fills the screen and pushes the other photos out. (`useGallery.js`)
 - **Pushback transition.** Each photo slides up with the scroll while the one
   before it shrinks, darkens and recedes. Only `transform`, `opacity` and corner
   radius change. (`useGallery.js`)
@@ -69,6 +71,9 @@ Live at [regham555.github.io](https://regham555.github.io/).
 
 ### Across the site
 
+- **Menu with previews.** A drawer grows from the header to preview each page, and
+  a clicked project or album grows into its place there with View Transitions.
+  (`Menu.jsx`, `morph.js`)
 - **No theme flash.** The theme is set before the first paint, from the saved
   choice or the system preference.
 - **Reduced motion.** With `prefers-reduced-motion`, animations are cut back, the

@@ -64,6 +64,7 @@ export default function Sky({ page = false, onTime }) {
     let frame = 0
     let tween = 0
     let onScreen = true
+    let ready = false // nothing can be drawn before the first layout
 
     const spotAt = (part) =>
       page
@@ -80,7 +81,7 @@ export default function Sky({ page = false, onTime }) {
       frame = paint(now) && onScreen ? requestAnimationFrame(loop) : 0
     }
     const wake = () => {
-      if (!frame) frame = requestAnimationFrame(loop)
+      if (ready && !frame) frame = requestAnimationFrame(loop)
     }
 
     const show = () => {
@@ -165,6 +166,7 @@ export default function Sky({ page = false, onTime }) {
       stars.layout(text, page)
       clouds.layout(text)
       bats.layout(text, page)
+      ready = true
       show()
     }
 

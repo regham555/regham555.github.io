@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { isMorphing } from './morph.js'
 
 // A slide takes one screen of scrolling to come up, so it moves exactly as far
 // as the page would, and then rests for a moment.
@@ -6,6 +7,9 @@ const STEP = 1.1 // screens of scrolling per slide
 const HOLD = 1 - 1 / STEP // share of each step where the photo simply stays
 const STAGGER = 0.22 // how far the last photo of a group trails the first
 const CORNER = 18 // px, while a slide is moving
+const ZOOM = 1.5 // steps an album's cover takes to grow from its grid
+const REST = 0.35 // steps the title then has to itself
+const CENTER = 0.4 // the cover's share of the grid
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
 const ease = (t) => t * t * (3 - 2 * t)
@@ -13,7 +17,6 @@ const ease = (t) => t * t * (3 - 2 * t)
 // Keeps one stage on screen while the page scrolls past it, and turns the
 // scroll position into a blend between neighbouring slides.
 export function useGallery(ref, items, still) {
-  const count = items.length
   const [current, setCurrent] = useState(0)
   const jump = useRef(null)
 
@@ -23,13 +26,22 @@ export function useGallery(ref, items, still) {
     const stage = root.querySelector('.gallery-stage')
     const slides = [...root.querySelectorAll('.gallery-slide')]
     const bar = root.querySelector('.gallery-progress')
+    const grids = slides.map((slide) => slide.querySelector('.gallery-grid'))
+    // The step at which each slide has fully come up.
+    const starts = []
+    let end = 0
+    items.forEach(({ cover }) => {
+      starts.push(end)
+      end += cover ? 1 + ZOOM + REST : 1
+    })
+    end = starts.at(-1)
     let position = 0
     let frame = 0
     let step = 1
     let origin = 0
 
     const goal = () =>
-      Math.min(count - 1, Math.max(0, (window.scrollY - origin) / step))
+      Math.min(end, Math.max(0, (window.scrollY - origin) / step))
 
     // Brings an element up from below, its photo trailing slightly behind.
     const rise = (element, amount) => {
@@ -49,11 +61,45 @@ export function useGallery(ref, items, still) {
       slide.style.opacity = 1 - 0.65 * depth
     }
 
+    // Where each photo of a grid sits, from the middle of the screen.
+    let plans = []
+    const measure = () => {
+      plans = grids.map((grid) => {
+        if (!grid) return null
+        const { offsetWidth: width, offsetHeight: height } = grid
+        const cells = [...grid.querySelectorAll('.gallery-cell')]
+        const gap = cells[0].offsetLeft
+        return {
+          center: grid.querySelector('.gallery-center'),
+          // Leaves the same gap around the cover as between the others.
+          rest: CENTER - (2 * gap) / Math.min(width, height),
+          cells: cells.map((cell) => ({
+            cell,
+            x: cell.offsetLeft + cell.offsetWidth / 2 - width / 2,
+            y: cell.offsetTop + cell.offsetHeight / 2 - height / 2,
+          })),
+        }
+      })
+    }
+
+    // Grows the cover to the full screen and drives the others out ahead of it.
+    const explode = ({ center, rest, cells }, amount) => {
+      const scale = rest ** (1 - amount) // an even pace to the eye
+      const growth = scale / rest
+      center.style.transform = `scale(${scale})`
+      center.style.borderRadius = `${(6 * (1 - amount)) / scale}px`
+      cells.forEach(({ cell, x, y }) => {
+        const out = growth - 1
+        cell.style.transform = `translate(${x * out}px, ${y * out}px) scale(${growth ** 0.35})`
+      })
+    }
+
     const draw = () => {
       slides.forEach((slide, i) => {
         // How far this slide has risen, and how far the next has covered it.
-        const enter = i === 0 ? 1 : clamp((position - i + 1 - HOLD) / (1 - HOLD))
-        const leave = clamp((position - i - HOLD) / (1 - HOLD))
+        const enter = i === 0 ? 1 : clamp((position - starts[i] + 1 - HOLD) / (1 - HOLD))
+        const next = starts[i + 1] ?? Infinity
+        const leave = clamp((position - next + 1 - HOLD) / (1 - HOLD))
         const visible = enter > 0 && leave < 1
         slide.classList.toggle('is-visible', visible)
         if (!visible) {
@@ -76,13 +122,18 @@ export function useGallery(ref, items, still) {
           slide.style.opacity = ''
           rise(slide, enter)
         }
-        slide.style.setProperty(
-          '--text',
-          clamp((enter - 0.6) / 0.4) * clamp(1 - leave / 0.35),
-        )
+        const text = clamp((enter - 0.6) / 0.4) * clamp(1 - leave / 0.35)
+        if (plans[i]) {
+          const zoom = clamp((position - starts[i]) / ZOOM)
+          explode(plans[i], zoom)
+          slide.style.setProperty('--text', text * clamp((zoom - 0.8) / 0.2))
+          slide.style.setProperty('--cue', text * clamp(1 - zoom / 0.2))
+        } else {
+          slide.style.setProperty('--text', text)
+        }
       })
-      bar.style.transform = `scaleX(${position / (count - 1)})`
-      setCurrent(Math.round(position))
+      bar.style.transform = `scaleX(${position / end})`
+      setCurrent(starts.findLastIndex((start) => start - 0.5 <= position))
     }
 
     const tick = () => {
@@ -100,8 +151,9 @@ export function useGallery(ref, items, still) {
     const layout = () => {
       const height = stage.offsetHeight
       step = height * STEP
-      root.style.height = `${height + step * (count - 1)}px`
+      root.style.height = `${height + step * end}px`
       const top = parseFloat(getComputedStyle(stage).top) || 0
+      measure()
       origin = root.getBoundingClientRect().top + window.scrollY - top
       position = goal()
       draw()
@@ -109,13 +161,14 @@ export function useGallery(ref, items, still) {
 
     jump.current = (index, smooth) => {
       window.scrollTo({
-        top: origin + index * step,
+        top: origin + starts[index] * step,
         behavior: smooth ? 'smooth' : 'instant',
       })
       if (smooth) return
       position = goal()
       draw()
-      stage.animate([{ opacity: 0 }, { opacity: 1 }], 500)
+      // A preview growing into the cover is entrance enough.
+      if (!isMorphing()) stage.animate([{ opacity: 0 }, { opacity: 1 }], 500)
     }
 
     const resize = new ResizeObserver(layout)
@@ -128,7 +181,7 @@ export function useGallery(ref, items, still) {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [ref, items, count, still])
+  }, [ref, items, still])
 
   // Has the neighbouring photos ready to show before they come up.
   useEffect(() => {

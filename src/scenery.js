@@ -9,12 +9,12 @@ const NARROW = 110 // margins slimmer than this stay empty
 
 const PALETTES = {
   day: {
-    rock: '#b0634d', snow: '#d99a7c', pine: '#6c7a4e', trunk: '#8a5b42',
-    river: '#5f8fa3', hill: '#a67c4a', goat: '#7d4a2c', horn: '#3d2a1d',
+    rock: '#7d857e', snow: '#b3bab2', pine: '#4f7560', trunk: '#7a7d72',
+    river: '#7d9a9c', hill: '#969c8c', goat: '#5f645c', horn: '#2f332f',
   },
   night: {
-    rock: '#a8604c', snow: '#f0dcc8', pine: '#6f8a68', trunk: '#80604f',
-    river: '#7fa9c9', hill: '#8d7256', goat: '#c08a62', horn: '#e6d5bf',
+    rock: '#7d877f', snow: '#e3e8e1', pine: '#7fa58f', trunk: '#6f766f',
+    river: '#8fb0b0', hill: '#79837b', goat: '#a3aaa0', horn: '#e0e5de',
   },
 }
 
@@ -296,7 +296,7 @@ export function createScenery(canvas) {
   }
 
   const drawSky = (now) => {
-    context.fillStyle = '#f7ecdb'
+    context.fillStyle = '#e8ebe6'
     stars.forEach(({ x, y, size, phase }) => {
       context.globalAlpha = night * 0.8 * (0.65 + 0.35 * Math.sin(now / 900 + phase))
       context.beginPath()

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Diagram from '../Diagram.jsx'
-import { projects, upcoming } from '../projects.js'
+import { projects, slugOf, upcoming } from '../projects.js'
 
-function panelId(title) {
-  return `plan-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
-}
+const panelId = (title) => `plan-${slugOf(title)}`
 
 export default function Projects() {
   const pageRef = useRef(null)
@@ -63,8 +61,12 @@ export default function Projects() {
     <article
       className={`project-card${wide ? ' project-card--wide' : ''}`}
       key={project.title}
+      id={slugOf(project.title)}
     >
-      <div className={`project-visual project-visual--${project.tone}`}>
+      <div
+        className={`project-visual project-visual--${project.tone}`}
+        data-morph={slugOf(project.title)}
+      >
         {project.diagram ? (
           <Diagram name={project.diagram} />
         ) : (

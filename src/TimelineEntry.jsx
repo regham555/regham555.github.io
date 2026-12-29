@@ -1,33 +1,10 @@
-import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Sketch from './Sketch.jsx'
 
 const isPage = (href) =>
   href.startsWith('/') && !href.toLowerCase().endsWith('.pdf')
 
-function Fold({ open, id, children }) {
-  return (
-    <div className={open ? 'fold is-open' : 'fold'} id={id}>
-      <div>{children}</div>
-    </div>
-  )
-}
-
 export default function TimelineEntry({ item, photos, onOpenPhoto }) {
-  const [open, setOpen] = useState(false)
-  const detailsId = useId()
-  const toggle = () => setOpen((current) => !current)
-
-  const logo = (
-    <img
-      className="company-logo"
-      src={item.logo}
-      alt=""
-      width="48"
-      height="48"
-    />
-  )
-
   return (
     <li
       className={
@@ -35,20 +12,13 @@ export default function TimelineEntry({ item, photos, onOpenPhoto }) {
       }
     >
       <div className="timeline-mark">
-        {item.details ? (
-          // The labelled button below does the same for keyboards and readers.
-          <button
-            type="button"
-            className="logo-toggle"
-            onClick={toggle}
-            tabIndex={-1}
-            aria-hidden="true"
-          >
-            {logo}
-          </button>
-        ) : (
-          logo
-        )}
+        <img
+          className="company-logo"
+          src={item.logo}
+          alt=""
+          width="48"
+          height="48"
+        />
       </div>
       {item.hideWhen ? null : (
         <p className="timeline-when">
@@ -95,25 +65,7 @@ export default function TimelineEntry({ item, photos, onOpenPhoto }) {
             item.company
           )}
         </p>
-        {/* The details say the same as the note in full, so they replace it. */}
-        {(item.note || item.details) && (
-          <div>
-            {item.note && (
-              <Fold open={!open}>
-                <p>{item.note}</p>
-              </Fold>
-            )}
-            {item.details && (
-              <Fold open={open} id={detailsId}>
-                <ul className="timeline-details">
-                  {item.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-              </Fold>
-            )}
-          </div>
-        )}
+        {item.note && <p>{item.note}</p>}
         {item.href && (
           <p className="timeline-link">
             {isPage(item.href) ? (
@@ -131,19 +83,6 @@ export default function TimelineEntry({ item, photos, onOpenPhoto }) {
               <li key={tool}>{tool}</li>
             ))}
           </ul>
-        )}
-        {item.details && (
-          <p className="timeline-more">
-            <button
-              type="button"
-              onClick={toggle}
-              aria-expanded={open}
-              aria-controls={detailsId}
-              aria-label={`${open ? 'Less' : 'More'} about ${item.role}, ${item.company}`}
-            >
-              {open ? 'Less' : 'More'} <span aria-hidden="true">{open ? '−' : '+'}</span>
-            </button>
-          </p>
         )}
       </div>
     </li>

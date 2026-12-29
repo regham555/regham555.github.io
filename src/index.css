@@ -1,23 +1,24 @@
 :root {
-  --paper: #f3ecdf;
-  --ink: #1c1712;
-  --muted: #5c5348;
-  --line: #d4c8b4;
-  --accent: #9c3d2e;
-  --glow: #fff8ec;
-  --well: #eadfcf;
-  --header: rgb(243 236 223 / 88%);
+  --paper: #f7f7f3;
+  --ink: #1a1d1a;
+  --muted: #5c625b;
+  --line: #dfe1d9;
+  /* Only for what can be clicked or matters most; scenery stays gray. */
+  --accent: #2c6b4f;
+  --glow: #f7f7f3;
+  --well: #ecede6;
+  --header: rgb(247 247 243 / 88%);
 }
 
 :root[data-theme="dark"] {
-  --paper: #17130e;
-  --ink: #efe6d7;
-  --muted: #a7998a;
-  --line: #38302a;
-  --accent: #e59a7f;
-  --glow: #221a13;
-  --well: #241d16;
-  --header: rgb(23 19 14 / 88%);
+  --paper: #101311;
+  --ink: #e8ebe6;
+  --muted: #9aa39b;
+  --line: #272d29;
+  --accent: #7fc8a2;
+  --glow: #101311;
+  --well: #191e1b;
+  --header: rgb(16 19 17 / 88%);
   color-scheme: dark;
 }
 
@@ -347,7 +348,9 @@ h1 {
   margin-top: 2rem;
 }
 
+/* Clear of the header when a link goes to one project. */
 .project-card {
+  scroll-margin-top: 6rem;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -631,11 +634,11 @@ h1 {
 /* Going back through the years, day turns to evening. `--dusk` follows the dot
    along the trail; both end colors keep the text at full contrast. */
 :root:has(.home) {
-  --paper: color-mix(in srgb, #ead6b8 var(--dusk, 0%), #f3ecdf);
+  --paper: color-mix(in srgb, #e4e7de var(--dusk, 0%), #f7f7f3);
 }
 
 :root[data-theme="dark"]:has(.home) {
-  --paper: color-mix(in srgb, #0c0f18 var(--dusk, 0%), #17130e);
+  --paper: color-mix(in srgb, #080b0a var(--dusk, 0%), #101311);
 }
 
 /* The header is only as wide as the text, so its background is
@@ -759,19 +762,19 @@ h1 {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #f7ecdb;
+  color: #e8ebe6;
 }
 
 .sky-clouds {
-  color: #a3705c;
+  color: #7d857d;
 }
 
 .sky-bats {
-  color: #b9a99c;
+  color: #9aa39b;
 }
 
 :root[data-theme="dark"] .sky-clouds {
-  color: #a9a4bb;
+  color: #8d968f;
 }
 
 .sky-body {
@@ -781,14 +784,14 @@ h1 {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  color: #c8553a;
+  color: var(--accent);
   cursor: grab;
   /* A finger dragging sideways moves the sun; up and down still scrolls. */
   touch-action: pan-y;
 }
 
 :root[data-theme="dark"] .sky-body {
-  color: #f7ecdb;
+  color: #e8ebe6;
 }
 
 .sky-body:active {
@@ -980,6 +983,8 @@ h1 {
 }
 
 .hero-canvas {
+  /* Gray, but only here: the ridge reads its heights from the red underneath. */
+  filter: grayscale(1);
   display: block;
   width: 100%;
   height: 100%;
@@ -1102,6 +1107,121 @@ h1 {
 .hero-next:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* The first thing after the opening. It sits on the trail like a chip. */
+.featured-frame {
+  padding-top: 3.5rem;
+  scroll-margin-top: 4.8rem;
+}
+
+.featured {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: border-color 0.25s ease;
+}
+
+.featured:hover {
+  border-color: var(--accent);
+}
+
+.featured .project-visual {
+  height: 100%;
+  min-height: 10rem;
+}
+
+.featured p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.featured .kicker {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.featured h2 {
+  margin: 0 0 0.5rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.featured h2 a {
+  text-decoration: none;
+}
+
+/* The whole card goes to the project. */
+.featured h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.featured h2 a:focus-visible {
+  outline: none;
+}
+
+.featured h2 a:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.featured-more {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.featured-results {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.featured-results div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.featured-results dt {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.featured-results dd {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 640px) {
+  .featured {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-results {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
 }
 
 .timeline-section {
@@ -1321,89 +1441,9 @@ h1 {
   line-height: 1.25;
 }
 
-/* The end of the trail points on to the other pages. */
-.compass {
-  position: relative;
-  width: 160px;
-  height: 160px;
-  margin: 1.5rem auto 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-}
-
-.compass svg {
-  position: absolute;
-  inset: 0;
-}
-
-.compass-ticks {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 4;
-  stroke-dasharray: 1 18.373;
-  opacity: 0.6;
-}
-
-.compass-needle {
-  transform: rotate(var(--turn, 0deg));
-}
-
-.compass-north {
-  fill: var(--accent);
-}
-
-.compass-south {
-  fill: var(--muted);
-  opacity: 0.5;
-}
-
-.compass-needle circle {
-  fill: var(--paper);
-}
-
-.compass a {
-  position: absolute;
-  padding: 0.25rem 0.35rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-.compass a:hover {
-  text-decoration: underline;
-}
-
-.compass a:focus-visible {
-  outline: 2px solid var(--accent);
-}
-
-.compass a:nth-of-type(odd) {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.compass a:nth-of-type(even) {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.compass a:nth-of-type(1) {
-  top: 10px;
-}
-
-.compass a:nth-of-type(2) {
-  right: 7px;
-}
-
-.compass a:nth-of-type(3) {
-  bottom: 10px;
-}
-
-.compass a:nth-of-type(4) {
-  left: 9px;
+/* Paragraphs on Home are kept narrow, which would push this off center. */
+.trail-end .trail-end-title {
+  max-width: none;
 }
 
 .timeline {
@@ -1612,69 +1652,6 @@ h1 {
   text-decoration: underline;
 }
 
-.logo-toggle {
-  display: flex;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.logo-toggle:hover .company-logo {
-  border-color: var(--accent);
-  transform: scale(1.06);
-}
-
-.fold {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    grid-template-rows 0.35s ease,
-    opacity 0.25s ease,
-    visibility 0.35s;
-}
-
-.fold.is-open {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  opacity: 1;
-}
-
-.fold > div {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.timeline-details {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline-copy .timeline-more {
-  margin-top: 0.4rem;
-}
-
-.timeline-more button {
-  padding: 0.25rem 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.timeline-more button:hover {
-  text-decoration: underline;
-}
-
-.timeline-more button:focus-visible,
 .timeline-photos button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -1809,6 +1786,110 @@ h1 {
   text-decoration: none;
 }
 
+/* Closes the page: who to write to, then where else to look. */
+.shell:has(.site-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 1.75rem;
+}
+
+/* Short pages keep it at the bottom of the screen. */
+.shell:has(.site-footer) main {
+  flex: 1;
+}
+
+.site-footer {
+  padding-top: 6rem;
+  pointer-events: auto;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.footer-call {
+  margin-bottom: 3.5rem;
+}
+
+.footer-call p {
+  max-width: 34rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* The line under the address draws itself on hover. */
+.footer-call a {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding-bottom: 0.15rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  color: var(--accent);
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background-size 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.footer-call a:is(:hover, :focus-visible) {
+  background-size: 100% 1px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.1rem;
+  /* Mixed from the text, so it still shows where the page has turned to dusk. */
+  border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  font-size: 0.875rem;
+}
+
+.footer-row p {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.footer-row svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.footer-row ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-row a {
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-row a:hover {
+  color: var(--accent);
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 /* Photography: one stage stays put while scrolling blends the photos. */
 :root:has(.gallery) .shell {
   padding-bottom: 0;
@@ -1827,8 +1908,8 @@ h1 {
   height: calc(100vh - var(--bar));
   height: calc(100svh - var(--bar));
   overflow: hidden;
-  background: #17130e;
-  color: #fbf4e8;
+  background: #101311;
+  color: #f4f6f2;
 }
 
 .gallery-slides {
@@ -1875,7 +1956,7 @@ h1 {
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: #17130e;
+  background: #101311;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -1883,12 +1964,11 @@ h1 {
 }
 
 .gallery-panel:focus-visible {
-  outline: 3px solid #e59a7f;
+  outline: 3px solid #7fc8a2;
   outline-offset: -3px;
 }
 
-.gallery-panel img,
-.gallery-cover {
+.gallery-panel img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1898,17 +1978,77 @@ h1 {
   transform: translateY(var(--drift, 0%));
 }
 
-.gallery-panel::after,
-.gallery-slide--title::after {
-  content: "";
+/* An album opens as a grid. The cover is laid out at the size of the screen and
+   scaled down to the middle, so it stays sharp as it grows. */
+.gallery-grid {
+  --gap: 3px;
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(15 11 7 / 80%), transparent 42%);
+  overflow: clip;
+  background: #101311;
+}
+
+.gallery-cell,
+.gallery-center {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #101311;
+  cursor: zoom-in;
+}
+
+.gallery-cell {
+  margin: var(--gap);
+}
+
+.gallery-center {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.is-visible :is(.gallery-cell, .gallery-center) {
+  will-change: transform;
+}
+
+.gallery-cell img,
+.gallery-center img,
+.gallery-opening img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: center / cover no-repeat;
+}
+
+.gallery-cell img {
+  transition: scale 0.4s ease;
+}
+
+.gallery-cell:hover img {
+  scale: 1.04;
+}
+
+.gallery-opening {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 
-.gallery-slide--title::after {
-  background: rgb(15 11 7 / 45%);
+.gallery-panel::after,
+.gallery-opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(12 15 13 / 80%), transparent 42%);
+  pointer-events: none;
+}
+
+.gallery-opening::after {
+  background: rgb(12 15 13 / 45%);
+  opacity: var(--text, 1);
 }
 
 .gallery-caption,
@@ -1958,8 +2098,12 @@ h1 {
   bottom: 1.5rem;
   z-index: 1;
   margin: 0;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(16 19 17 / 70%);
   font-size: 0.9rem;
-  opacity: var(--text, 1);
+  opacity: var(--cue, 1);
+  pointer-events: none;
 }
 
 .gallery-title {
@@ -1995,9 +2139,9 @@ h1 {
 
 .gallery-albums button {
   padding: 0.35rem 0.85rem;
-  border: 1px solid rgb(251 244 232 / 25%);
+  border: 1px solid rgb(244 246 242 / 25%);
   border-radius: 999px;
-  background: rgb(23 19 14 / 60%);
+  background: rgb(16 19 17 / 60%);
   color: inherit;
   font: inherit;
   font-size: 0.82rem;
@@ -2009,12 +2153,12 @@ h1 {
 }
 
 .gallery-albums button[aria-current] {
-  background: #fbf4e8;
-  color: #1c1712;
+  background: #f4f6f2;
+  color: #1a1d1a;
 }
 
 .gallery-albums button:focus-visible {
-  outline: 2px solid #e59a7f;
+  outline: 2px solid #7fc8a2;
   outline-offset: 2px;
 }
 
@@ -2028,7 +2172,7 @@ h1 {
   margin: 0;
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
-  background: rgb(23 19 14 / 60%);
+  background: rgb(16 19 17 / 60%);
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
@@ -2050,7 +2194,7 @@ h1 {
   z-index: 2;
   width: 100%;
   height: 3px;
-  background: #e59a7f;
+  background: #7fc8a2;
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -2067,6 +2211,17 @@ h1 {
   height: calc(100vh - var(--bar));
   opacity: 1;
   scroll-margin-top: var(--bar);
+}
+
+/* The grid, and then the cover with its title. */
+.gallery--still .gallery-slide--title {
+  display: block;
+  height: auto;
+}
+
+.gallery--still :is(.gallery-grid, .gallery-opening) {
+  position: relative;
+  height: calc(100vh - var(--bar));
 }
 
 .gallery--still .gallery-albums {
@@ -2095,7 +2250,7 @@ h1 {
   height: 100dvh;
   padding: clamp(3.5rem, 9vw, 5rem) clamp(1rem, 10vw, 5.5rem);
   overflow: hidden;
-  background: rgb(8 6 4 / 93%);
+  background: rgb(6 8 7 / 93%);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   animation: lightbox-in 0.2s ease both;
@@ -2129,7 +2284,7 @@ h1 {
 
 .lightbox-figure figcaption {
   max-width: 34rem;
-  color: #ece2d4;
+  color: #e1e6df;
   text-align: center;
 }
 
@@ -2161,7 +2316,7 @@ h1 {
   border: 1px solid rgb(255 255 255 / 22%);
   border-radius: 50%;
   background: rgb(255 255 255 / 8%);
-  color: #f6eee2;
+  color: #eef1ec;
   cursor: pointer;
 }
 
@@ -2303,10 +2458,6 @@ h1 {
     margin-top: 1.1rem;
   }
 
-  .compass {
-    margin-left: 0;
-  }
-
   .timeline-item:nth-child(odd) .stack {
     justify-content: flex-start;
   }
@@ -2339,8 +2490,8 @@ h1 {
   .hero-flags,
   .peak,
   .peak-card,
-  .fold,
   .timeline-photos img,
+  .footer-call a,
   .trail-pennant,
   .trail-grains path,
   .trail-part *,
@@ -2443,7 +2594,7 @@ h1 {
   height: 100%;
 }
 
-/* The menu: three lines that open a drawer from the right. */
+/* The menu: three lines that open a drawer from the top. */
 .menu-button {
   display: grid;
   place-content: center;
@@ -2464,25 +2615,46 @@ h1 {
   height: 2px;
   border-radius: 1px;
   background: currentColor;
-  transition: transform 0.25s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1),
+    opacity 0.2s ease;
 }
 
 .menu-button:hover {
   color: var(--accent);
 }
 
-.menu-button:not(.menu-close):hover span:first-child {
+.menu-button:hover span:first-child {
   transform: translateX(-3px);
 }
 
-.menu-button:not(.menu-close):hover span:last-child {
+.menu-button:hover span:last-child {
   transform: translateX(3px);
+}
+
+/* Open, the outer lines cross where the middle one was. */
+.menu-button[aria-expanded="true"] span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-button[aria-expanded="true"] span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* The header and the drawer below it read as one sheet. */
+.top:has(.menu-button[aria-expanded="true"]) {
+  border-bottom-color: transparent;
 }
 
 .menu {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 9; /* just under the header */
   overflow: hidden;
   visibility: hidden;
   pointer-events: none;
@@ -2498,7 +2670,7 @@ h1 {
 .menu-shade {
   position: absolute;
   inset: 0;
-  background: rgb(12 9 6 / 28%);
+  background: rgb(8 11 9 / 28%);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -2507,38 +2679,30 @@ h1 {
   opacity: 1;
 }
 
-.menu-drawer {
+/* One surface: the links, and the preview it grows to hold. */
+.menu-panel {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(20rem, 82vw);
-  padding: 1.25rem;
-  overflow-y: auto;
+  inset: 0 0 auto;
+  overflow: hidden;
   background: var(--paper);
-  border-left: 1px solid var(--line);
-  box-shadow: -18px 0 50px rgb(0 0 0 / 16%);
-  transform: translateX(calc(100% + 60px));
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 16%);
+  transform: translateY(calc(-100% - 70px));
   transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 /* Closing is quicker than opening. */
-.menu.is-open .menu-drawer {
+.menu.is-open .menu-panel {
   transform: none;
   transition-duration: 0.45s;
 }
 
-.menu-close {
-  margin: 0 -0.25rem 1.5rem auto;
-}
-
-.menu-close span {
-  grid-area: 1 / 1;
-  transform: rotate(45deg);
-}
-
-.menu-close span:last-child {
-  transform: rotate(-45deg);
+.menu-drawer {
+  max-height: 100vh;
+  max-height: 100dvh;
+  /* Starts behind the header, in the same column. */
+  padding: var(--head) max(1.25rem, calc(50% - 390px + 1.25rem)) 1.5rem;
+  overflow-y: auto;
 }
 
 .menu-link {
@@ -2551,7 +2715,7 @@ h1 {
   line-height: 1.3;
   text-decoration: none;
   opacity: 0;
-  transform: translateX(36px);
+  transform: translateY(-16px);
   transition:
     opacity 0.3s ease,
     transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1),
@@ -2578,31 +2742,60 @@ h1 {
   outline-offset: -3px;
 }
 
-/* The second drawer, which comes out from behind the first. */
+/* As tall as the preview it shows, which Menu.jsx measures. */
 .menu-peek {
-  position: absolute;
-  top: 0;
-  right: min(20rem, 82vw);
-  bottom: 0;
+  position: relative;
   display: none;
-  width: 25rem;
   overflow: hidden;
-  background: var(--well);
-  border-left: 1px solid var(--line);
-  box-shadow: -18px 0 50px rgb(0 0 0 / 16%);
-  cursor: pointer;
-  transform: translateX(calc(100% + min(20rem, 82vw) + 60px));
-  transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: height 0.4s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* Tucked behind the first drawer until a link is hovered. */
-.menu.is-open .menu-peek {
-  transform: translateX(calc(100% + 60px));
-  transition-duration: 0.45s;
+/* Slides from link to link. It is 1px wide, scaled to the link. */
+.menu-line {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0;
+  display: none;
+  width: 1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 0;
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+  animation: menu-line-in 0.2s ease;
 }
 
-.menu.is-open .menu-peek.is-shown {
-  transform: none;
+@keyframes menu-line-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Wide screens have room for the links in one row, with the cross at the end. */
+@media (min-width: 860px) {
+  .menu-drawer {
+    padding-bottom: 0.75rem;
+  }
+
+  .menu-drawer nav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .menu-link {
+    padding: 0.5rem 0;
+    border-bottom: 0;
+    font-size: 1.5rem;
+  }
+
+  .menu-link:is(:hover, [data-peeked]),
+  .menu-link.active {
+    padding-left: 0;
+  }
+
+  .menu-line {
+    display: block;
+  }
 }
 
 @media (hover: hover) and (min-width: 860px) {
@@ -2613,21 +2806,48 @@ h1 {
 
 .preview {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  max-height: min(22rem, calc(100vh - 8rem));
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  justify-content: center;
-  padding: 1.5rem;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem max(1.5rem, calc(50% - 30rem)) 2rem;
   opacity: 0;
+  pointer-events: none;
   transform: translateY(14px);
   transition:
     opacity 0.25s ease,
     transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
+.preview > :is(div, .preview-item) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The whole preview goes to the page, and items on top of it go further. */
+.preview-all {
+  position: absolute;
+  inset: 0;
+}
+
+.preview-item {
+  position: relative;
+  text-decoration: none;
+}
+
+.preview.is-before {
+  transform: translateX(-60px);
+}
+
+.preview.is-after {
+  transform: translateX(60px);
+}
+
 .preview.is-active {
   opacity: 1;
+  pointer-events: auto;
   transform: none;
 }
 
@@ -2654,16 +2874,17 @@ h1 {
 }
 
 .preview .preview-page {
-  width: auto;
-  max-width: 100%;
-  max-height: 82vh;
+  /* Wide enough to read, so the page runs off the bottom of the tray. */
+  align-self: flex-start;
+  width: min(100%, 40rem);
+  aspect-ratio: 927 / 1200;
   margin: 0 auto;
   border-radius: 3px;
   box-shadow: 0 8px 28px rgb(0 0 0 / 20%);
 }
 
 .preview-project .project-visual {
-  height: clamp(4.5rem, 17vh, 8.5rem);
+  height: clamp(4.5rem, 24vh, 11rem);
   min-height: 0;
   margin-bottom: 0.4rem;
 }
@@ -2674,23 +2895,25 @@ h1 {
 
 .preview-photos {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
   gap: 0.35rem;
+  height: clamp(7rem, 30vh, 14rem);
   margin-bottom: 0.4rem;
 }
 
 .preview-photos img {
-  height: clamp(3.5rem, 11vh, 6rem);
+  height: 100%;
+  min-height: 0;
 }
 
 .preview-photos img:first-child {
-  grid-column: 1 / -1;
-  height: clamp(6rem, 20vh, 10rem);
+  grid-row: 1 / -1;
 }
 
 .preview-contact {
   padding: 0.9rem 1rem;
-  background: var(--paper);
+  background: var(--well);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -2698,7 +2921,8 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .menu,
   .menu-shade,
-  .menu-drawer,
+  .menu-panel,
+  .menu-line,
   .menu-peek,
   .preview,
   .menu-link,
@@ -2706,4 +2930,31 @@ h1 {
   .menu-button span {
     transition: none;
   }
+
+  .menu-line {
+    animation: none;
+  }
+}
+
+/* A clicked preview grows into its place on the page while the rest dissolves. */
+.is-morphing .top {
+  view-transition-name: top;
+}
+
+.is-morphing :is(.menu, .menu-shade, .menu-panel, .menu-peek, .preview) {
+  transition: none;
+}
+
+::view-transition-group(morph) {
+  overflow: clip;
+  border-radius: 8px;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* Both fill the width and stay centered, so their drawings line up. */
+::view-transition-old(morph),
+::view-transition-new(morph) {
+  inset-block: 0;
+  margin-block: auto;
 }
