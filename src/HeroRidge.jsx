@@ -6,7 +6,7 @@ import { CAMERA, OVERHEAD, OVERHEAD_SMALL } from './range.js'
 import { useReducedMotion, useSmallScreen } from './shaderEnv.js'
 
 const LAYERS = Array.from({ length: STAGES }, (_, i) => i + 1)
-const ETCHED = 0.6 // the chip is finished when this much has been scrolled
+const ETCHED = 0.42 // the chip is finished when this much has been scrolled
 
 const smooth = (t) => {
   const part = Math.min(1, Math.max(0, t))
@@ -55,7 +55,7 @@ export default function HeroRidge({ range, time, calm, onReady }) {
         depth={camera('depth')}
         depthSource={night ? 'luminance' : 'red'}
         depthShading={night ? 0.7 : 0}
-        particleSize={swing(0.42, 0.62)}
+        particleSize={swing(0.42, 0.72)}
         rotationX={camera('rotationX')}
         zoom={camera('zoom')}
         offsetY={camera('offsetY')}

@@ -12,7 +12,8 @@ Live at [regham555.github.io](https://regham555.github.io/).
 - **WebGPU particle ridge.** Up to 40,000 particles form a mountain range from a
   height map generated in the browser. They part around the cursor.
   (`HeroRidge.jsx`, `range.js`)
-- **Mountain to chip.** Scrolling swings the camera overhead while the ridge
+- **Mountain to chip.** The hero stays in place while scrolling swings the
+  camera overhead and the ridge
   snaps into the floorplan of a chip, block by block from the middle. Each stage
   is a height map faded in over the last. (`chip.js`, `poured.js`)
 - **Survey scan.** A bright front sweeps the terrain on arrival and leaves

@@ -7,7 +7,7 @@ import { setPoured } from './poured.js'
 import { createScenery } from './scenery.js'
 
 const SINGLE_COLUMN = 640 // below this the timeline is a single column
-const LOOSE_FROM = 0.4 // the ridge turns into a chip before its grains leave
+const LOOSE_FROM = 0.62 // the finished chip rests before its grains leave
 const STRETCH = 24 // px of loose grains that show at once
 // The trail is a circuit at the top, by today, and a dusty path at the start.
 const LOOSENS = [0.48, 0.82]
@@ -123,6 +123,7 @@ export function useTrail(ref) {
     const flag = root.querySelector('.trail-flag')
     const hero = document.querySelector('.hero')
     const featured = document.querySelector('.featured')
+    const stage = hero.parentElement
     const ridge = hero.querySelector('.hero-ridge')
     const pour = createPour(hero.querySelector('.hero-pour'))
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -198,7 +199,7 @@ export function useTrail(ref) {
       setPoured(poured)
       const leaving = Math.max(0, (poured - LOOSE_FROM) / (1 - LOOSE_FROM))
       pour.draw(leaving)
-      ridge.style.opacity = 1 - 0.85 * leaving
+      ridge.style.opacity = 1 - 0.65 * leaving
       contours.style.opacity = poured
       contours.style.transform = `translateY(${-Math.min(180, window.scrollY * 0.07)}px)`
       // The page's background deepens along the trail, see `--dusk` in the CSS.
@@ -266,7 +267,12 @@ export function useTrail(ref) {
       flagBase.y += flag.offsetHeight / 2
       flagBase.flag = true
       const box = root.getBoundingClientRect()
-      const heroEnd = hero.getBoundingClientRect().bottom - box.top
+      // The hero stays in place until its stage has scrolled by. One taller than
+      // the window first scrolls to its end, where the ridge is.
+      const rest = stage.getBoundingClientRect().top + window.scrollY
+      const fits = window.innerHeight - hero.offsetHeight
+      hero.style.top = `${Math.min(rest, fits)}px`
+      const heroEnd = stage.getBoundingClientRect().bottom - box.top
       const cardEnd = featured.getBoundingClientRect().bottom - box.top
       // Leave the ridge, run behind the featured project, pass beside the
       // heading, then reach the first logo.
@@ -333,7 +339,7 @@ export function useTrail(ref) {
         dust.layout()
         pour.layout((canvas) => ({
           x: box.left + points[0].x - canvas.left,
-          y: box.top + points[0].y - canvas.top,
+          y: hero.getBoundingClientRect().bottom - canvas.top,
         }))
       }
       draw()

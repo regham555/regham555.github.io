@@ -88,98 +88,101 @@ export default function Home() {
 
   return (
     <article className="intro home">
-      {/* Planting has a button below for keyboards and screen readers. */}
-      <section
-        className="hero"
-        onPointerDown={() => {
-          cardWasOpen.current = place !== null
-        }}
-        onClick={onHeroClick}
-      >
-        <Sky onTime={setTime} />
-        <div className="hero-ridge" aria-hidden="true">
-          <Suspense fallback={null}>
-            {/* Starting it is heavy, so it waits until the opening is still. */}
-            {intro !== 'arriving' && (
-              <HeroRidge
+      {/* Taller than the hero, which stays in place while the ridge changes. */}
+      <div className="hero-stage">
+        {/* Planting has a button below for keyboards and screen readers. */}
+        <section
+          className="hero"
+          onPointerDown={() => {
+            cardWasOpen.current = place !== null
+          }}
+          onClick={onHeroClick}
+        >
+          <Sky onTime={setTime} />
+          <div className="hero-ridge" aria-hidden="true">
+            <Suspense fallback={null}>
+              {/* Starting it is heavy, so it waits until the opening is still. */}
+              {intro !== 'arriving' && (
+                <HeroRidge
+                  range={range}
+                  time={time}
+                  calm={place !== null || planted !== null}
+                  onReady={onRidge}
+                />
+              )}
+            </Suspense>
+            {ridgeUp && intro === null && (
+              <HeroScan
                 range={range}
                 time={time}
+                from={scanFrom}
                 calm={place !== null || planted !== null}
-                onReady={onRidge}
               />
             )}
-          </Suspense>
-          {ridgeUp && intro === null && (
-            <HeroScan
+          </div>
+          <canvas className="hero-pour" aria-hidden="true" />
+          {ridgeUp && (
+            <HeroFlags
+              flags={flags}
               range={range}
               time={time}
-              from={scanFrom}
-              calm={place !== null || planted !== null}
+              hidden={scrolled}
+              onRemove={remove}
             />
           )}
-        </div>
-        <canvas className="hero-pour" aria-hidden="true" />
-        {ridgeUp && (
-          <HeroFlags
-            flags={flags}
-            range={range}
-            time={time}
-            hidden={scrolled}
-            onRemove={remove}
-          />
-        )}
-        {ridgeUp && (
-          <HeroPeaks
-            range={range}
-            time={time}
-            hidden={scrolled}
-            open={place}
-            setOpen={setPlace}
-          />
-        )}
-        <h1>
-          <Greeting paused={intro !== null} />
-        </h1>
-        <p>
-          I&apos;m an electrical engineering master&apos;s student at Stony
-          Brook, moving from software to the hardware beneath it. I spent over
-          three years building data pipelines and banking APIs. Now I
-          design and verify digital logic in SystemVerilog.
-        </p>
-        <p className="hero-role">
-          Looking for roles as an <strong>RTL Design Engineer</strong> or{' '}
-          <strong>Design Verification Engineer</strong>.
-        </p>
-        <div className="hero-actions">
-          <button
-            type="button"
-            className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
-            onClick={() => workRef.current.scrollIntoView()}
-          >
-            See my work <span aria-hidden="true">↓</span>
-          </button>
           {ridgeUp && (
+            <HeroPeaks
+              range={range}
+              time={time}
+              hidden={scrolled}
+              open={place}
+              setOpen={setPlace}
+            />
+          )}
+          <h1>
+            <Greeting paused={intro !== null} />
+          </h1>
+          <p>
+            I&apos;m an electrical engineering master&apos;s student at Stony
+            Brook, moving from software to the hardware beneath it. I spent over
+            three years building data pipelines and banking APIs. Now I
+            design and verify digital logic in SystemVerilog.
+          </p>
+          <p className="hero-role">
+            Looking for roles as an <strong>RTL Design Engineer</strong> or{' '}
+            <strong>Design Verification Engineer</strong>.
+          </p>
+          <div className="hero-actions">
             <button
               type="button"
               className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
-              title="Or click anywhere on the ridge"
-              onClick={plantSomewhere}
+              onClick={() => workRef.current.scrollIntoView()}
             >
-              Plant a flag
+              See my work <span aria-hidden="true">↓</span>
             </button>
-          )}
-          {ridgeUp && flags.length > 0 && (
-            <button
-              type="button"
-              className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
-              aria-label="Clear flags"
-              onClick={clear}
-            >
-              Clear
-            </button>
-          )}
-        </div>
-      </section>
+            {ridgeUp && (
+              <button
+                type="button"
+                className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
+                title="Or click anywhere on the ridge"
+                onClick={plantSomewhere}
+              >
+                Plant a flag
+              </button>
+            )}
+            {ridgeUp && flags.length > 0 && (
+              <button
+                type="button"
+                className={scrolled ? 'hero-next is-hidden' : 'hero-next'}
+                aria-label="Clear flags"
+                onClick={clear}
+              >
+                Clear
+              </button>
+            )}
+          </div>
+        </section>
+      </div>
 
       <div className="featured-frame" ref={workRef}>
         <Featured />

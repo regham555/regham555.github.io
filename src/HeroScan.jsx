@@ -4,8 +4,8 @@ import { usePoured } from './poured.js'
 import { useReducedMotion } from './shaderEnv.js'
 
 const SWEEP_MS = 4800 // from the viewer to the horizon
-const PING_MS = 4200 // for all the rings of a new flag to cross the range
-const RINGS = 9 // that a new flag sends out
+const PING_MS = 3600 // for all the rings of a new flag to cross the range
+const RINGS = 5 // that a new flag sends out
 const RING_GAP = 0.05 // in widths of the range
 const GLOW = 0.3 // how far behind the front the lines are still brighter
 const REST = 0.6 // how strong the lines stay
@@ -14,14 +14,16 @@ const SHADES = 10
 const FRONT = 160 // points along the front
 
 const TOUCH = 16 // px from a line that sets it off
-const FUSE_MS = 110 // from the touch to the explosion
-const BLAST_MS = 420
-const WAVE_MS = 2600 // for the short to cross the range
+const FUSE_MS = 160 // from the touch to the explosion
+const BLAST_MS = 1900
+const WAVE_MS = 6000 // for the short to cross the range
 const WAVE_JITTER_MS = 140
-const BURN_MS = 1000
+const BURN_MS = 1200
 const FLICKER_MS = 48
 const PATCH = 5 // cells that flicker together
-const MOST_SPARKS = 320
+const MOST_SPARKS = 420
+const BURST = 130 // sparks from the explosion itself
+const GLINTS = 16 // stars that twinkle around it
 const ARCS = 9 // at once, jumping between burning lines
 const ARC_REACH = [24, 120] // px
 const GRAVITY = 520 // px/s²
@@ -209,7 +211,7 @@ export default function HeroScan({ range, time, from, calm }) {
       const spot = range.locate(from.x, from.y, time)
       const x = spot.x * width
       const y = spot.y * height
-      const size = 24 + 66 * (1 - (1 - t) ** 3)
+      const size = 20 + 70 * (1 - (1 - t) ** 3)
       const fire = context.createRadialGradient(x, y, 0, x, y, size)
       fire.addColorStop(0, white)
       fire.addColorStop(0.35, ember)
@@ -232,16 +234,46 @@ export default function HeroScan({ range, time, from, calm }) {
       context.lineWidth = 1.4
       context.globalAlpha = 1 - t
       context.stroke(rays)
+      // Four-pointed stars flash up around it, each at its own moment.
+      const stars = new Path2D()
+      for (let i = 0; i < GLINTS; i += 1) {
+        const own = (t - noise(i * 3.3 + 1) * 0.65) / 0.35
+        if (own <= 0 || own >= 1) continue
+        const angle = noise(i * 7.9) * Math.PI * 2
+        const away = 14 + 84 * noise(i * 11.3)
+        const cx = x + Math.cos(angle) * away
+        const cy = y + Math.sin(angle) * away * 0.8
+        const arm = (4 + 8 * noise(i * 2.7)) * Math.sin(own * Math.PI)
+        const waist = arm * 0.16
+        for (let n = 0; n < 8; n += 1) {
+          const turn = (n * Math.PI) / 4
+          const long = n % 2 ? waist : arm
+          stars[n ? 'lineTo' : 'moveTo'](
+            cx + Math.cos(turn) * long,
+            cy + Math.sin(turn) * long,
+          )
+        }
+        stars.closePath()
+      }
+      context.globalAlpha = 1
+      context.fillStyle = white
+      context.fill(stars)
     }
 
-    const drawSparks = (now) => {
+    const drawSparks = (now, white, ember) => {
       state.sparks = state.sparks.filter(({ born, life }) => now - born < life)
       context.lineWidth = 1.4
-      state.sparks.forEach(({ x, y, vx, vy, born, life, weight }) => {
+      state.sparks.forEach(({ x, y, vx, vy, born, life, weight, drag, seed }) => {
         const t = (now - born) / 1000
         if (t < 0) return
-        const at = (s) => [x + vx * s, y + vy * s + (weight * s * s) / 2]
-        context.globalAlpha = 1 - (now - born) / life
+        // Sparks of the explosion shoot out, then slow down and hang.
+        const at = (s) => {
+          const far = drag ? (1 - Math.exp(-drag * s)) / drag : s
+          return [x + vx * far, y + vy * far + (weight * s * s) / 2]
+        }
+        const twinkle = seed ? noise(seed + Math.floor(now / 60)) : 1
+        context.strokeStyle = seed && twinkle > 0.55 ? white : ember
+        context.globalAlpha = (1 - (now - born) / life) * (0.35 + 0.65 * twinkle)
         context.beginPath()
         context.moveTo(...at(Math.max(0, t - 0.04)))
         context.lineTo(...at(t))
@@ -395,8 +427,7 @@ export default function HeroScan({ range, time, from, calm }) {
         }
         drawBlast(blast, now, white, ember)
       }
-      context.strokeStyle = ember
-      drawSparks(now)
+      drawSparks(now, white, ember)
       if (busy || state.sparks.length) run()
     }
 
@@ -404,14 +435,14 @@ export default function HeroScan({ range, time, from, calm }) {
       if (!frame) frame = requestAnimationFrame(draw)
     }
 
-    const throwSparks = (x, y, when, atOnce = false) => {
+    const throwSparks = (x, y, when) => {
       const count = 2 + Math.floor(Math.random() * 3)
       for (let i = 0; i < count; i += 1) {
         if (state.sparks.length >= MOST_SPARKS) return
         // Most fly off and fall, in bursts at the strike and the last flare. A
         // few are embers that drift up.
         const drifts = Math.random() < 0.2
-        const burst = atOnce || Math.random() < 0.5 ? 0 : 0.8
+        const burst = Math.random() < 0.5 ? 0 : 0.8
         state.sparks.push({
           x,
           y,
@@ -424,6 +455,24 @@ export default function HeroScan({ range, time, from, calm }) {
       }
     }
 
+    const throwBurst = (x, y, when) => {
+      for (let i = 0; i < BURST; i += 1) {
+        const angle = Math.random() * Math.PI * 2
+        const speed = 60 + 330 * Math.random() ** 1.6
+        state.sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 60,
+          weight: 45,
+          drag: 1.9,
+          seed: 1 + Math.random() * 500,
+          born: when + Math.random() * 420,
+          life: 1200 + Math.random() * 1700,
+        })
+      }
+    }
+
     const explode = (cell, event, from) => {
       const now = performance.now()
       const began = now + (still ? 0 : FUSE_MS)
@@ -431,9 +480,7 @@ export default function HeroScan({ range, time, from, calm }) {
       state.blast = { from: spot, began, reach: farthest(spot) }
       if (!still) {
         if (event.pointerType === 'mouse') kickCursor(event, from, last)
-        for (let i = 0; i < 26; i += 1) {
-          throwSparks(cell.middle.x * width, cell.middle.y * height, began, true)
-        }
+        throwBurst(cell.middle.x * width, cell.middle.y * height, began)
       }
       run()
     }
