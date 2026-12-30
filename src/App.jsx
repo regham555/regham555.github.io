@@ -67,7 +67,7 @@ function Layout() {
             <Outlet context={{ intro }} />
           </div>
         </main>
-        {!NO_FOOTER.test(location.pathname) && <Footer />}
+        {!NO_FOOTER.test(location.pathname) && <Footer signal={location.pathname === '/'} />}
       </div>
     </>
   )

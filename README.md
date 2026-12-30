@@ -12,6 +12,14 @@ Live at [regham555.github.io](https://regham555.github.io/).
 - **WebGPU particle ridge.** Up to 40,000 particles form a mountain range from a
   height map generated in the browser. They part around the cursor.
   (`HeroRidge.jsx`, `range.js`)
+- **Mountain to chip.** Scrolling swings the camera overhead while the ridge
+  snaps into the floorplan of a chip, block by block from the middle. Each stage
+  is a height map faded in over the last. (`chip.js`, `poured.js`)
+- **Survey scan.** A bright front sweeps the terrain on arrival and leaves
+  contour lines that keep spreading from the peaks in rings. Touching one kicks
+  the cursor back and explodes, and the short runs through every line with arcs
+  and sparks until they are gone. A new flag sends out rings.
+  (`HeroScan.jsx`, `kick.js`, `range.js`)
 - **Labels pinned to a 3D scene.** The particle camera's projection is repeated
   in JavaScript, so the HTML labels for Tserko Ri, Gosaikunda and Langtang
   Valley land on the terrain. Each opens a photo card. (`HeroPeaks.jsx`)
@@ -54,6 +62,12 @@ Live at [regham555.github.io](https://regham555.github.io/).
   (`scenery.js`)
 - **Job sketches.** A small SVG drawing for each job draws itself on arrival.
   (`Sketch.jsx`)
+
+### Footer: noise to signal
+
+- **A wave that settles.** A small WebGL shader turns noise into a clean digital
+  signal on the way to the email address. Its bits spell RAM in ASCII.
+  (`Signal.jsx`, `signal.js`)
 
 ### Photography
 

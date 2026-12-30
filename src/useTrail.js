@@ -3,9 +3,11 @@ import { layBoard, layGrains, traceCorners, traceX } from './circuit.js'
 import { drawContours } from './contours.js'
 import { createDust } from './dust.js'
 import { createPour } from './pour.js'
+import { setPoured } from './poured.js'
 import { createScenery } from './scenery.js'
 
 const SINGLE_COLUMN = 640 // below this the timeline is a single column
+const LOOSE_FROM = 0.4 // the ridge turns into a chip before its grains leave
 const STRETCH = 24 // px of loose grains that show at once
 // The trail is a circuit at the top, by today, and a dusty path at the start.
 const LOOSENS = [0.48, 0.82]
@@ -193,8 +195,10 @@ export function useTrail(ref) {
       finish.classList.toggle('is-reached', position >= end - 12)
 
       if (still) return
-      pour.draw(poured)
-      ridge.style.opacity = 1 - 0.85 * poured
+      setPoured(poured)
+      const leaving = Math.max(0, (poured - LOOSE_FROM) / (1 - LOOSE_FROM))
+      pour.draw(leaving)
+      ridge.style.opacity = 1 - 0.85 * leaving
       contours.style.opacity = poured
       contours.style.transform = `translateY(${-Math.min(180, window.scrollY * 0.07)}px)`
       // The page's background deepens along the trail, see `--dusk` in the CSS.
@@ -370,6 +374,7 @@ export function useTrail(ref) {
       theme.disconnect()
       cancelAnimationFrame(frame)
       scenery.stop()
+      setPoured(0)
       window.removeEventListener('scroll', onScroll)
       document.documentElement.style.removeProperty('--dusk')
     }

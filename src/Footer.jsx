@@ -1,12 +1,15 @@
+import Signal from './Signal.jsx'
+
 const LINKS = [
   ['Resume', '/resume.pdf'],
   ['GitHub', 'https://github.com/regham555'],
   ['Substack', 'https://substack.com/@ramghimire'],
 ]
 
-export default function Footer() {
+export default function Footer({ signal }) {
   return (
     <footer className="site-footer">
+      {signal && <Signal />}
       <div className="footer-call">
         <p>Looking for an RTL or verification engineer?</p>
         <a href="mailto:ramghimire@proton.me">ramghimire@proton.me</a>

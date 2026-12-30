@@ -992,6 +992,36 @@ h1 {
   transition: opacity 0.8s ease;
 }
 
+.hero-scan {
+  --ember: #d9501e;
+  --white-hot: #ff9a1f;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+}
+
+:root[data-theme="dark"] .hero-scan {
+  --ember: #ff9d42;
+  --white-hot: #fff1d0;
+}
+
+.kicked-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 17px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.is-kicked,
+.is-kicked * {
+  cursor: none !important;
+}
+
 .hero-canvas.is-ready {
   opacity: 1;
 }
@@ -1807,6 +1837,15 @@ h1 {
 
 .site-footer p {
   margin: 0;
+}
+
+.footer-signal {
+  display: block;
+  width: 100vw;
+  height: 9rem;
+  margin: 0 0 2.5rem calc(50% - 50vw);
+  color: var(--accent);
+  pointer-events: none;
 }
 
 .footer-call {

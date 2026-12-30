@@ -6,6 +6,7 @@ import { startTime } from '../daylight.js'
 import { useFlags } from '../flags.js'
 import HeroFlags from '../HeroFlags.jsx'
 import HeroPeaks from '../HeroPeaks.jsx'
+import HeroScan from '../HeroScan.jsx'
 import Lightbox from '../Lightbox.jsx'
 import { getAlbum } from '../photos.js'
 import { timeline } from '../timeline.js'
@@ -36,6 +37,8 @@ export default function Home() {
   // The ridge parts around the cursor, so it stays closed under a new flag
   // until the cursor moves on.
   const [planted, setPlanted] = useState(null)
+  // Set by planting; until then the scan sweeps the whole ridge once.
+  const [scanFrom, setScanFrom] = useState(null)
   const cardWasOpen = useRef(false)
   useTrail(trailRef)
 
@@ -72,12 +75,15 @@ export default function Home() {
     )
     if (!spot) return
     plant(spot)
+    setScanFrom(spot)
     setPlanted({ x: event.clientX, y: event.clientY })
   }
 
   const plantSomewhere = () => {
     const part = (Math.random() + flags.length * 0.618) % 1
-    plant({ x: 0.25 + part * 0.5, y: 0.3 + Math.random() * 0.2 })
+    const spot = { x: 0.25 + part * 0.5, y: 0.3 + Math.random() * 0.2 }
+    plant(spot)
+    setScanFrom(spot)
   }
 
   return (
@@ -103,6 +109,14 @@ export default function Home() {
               />
             )}
           </Suspense>
+          {ridgeUp && intro === null && (
+            <HeroScan
+              range={range}
+              time={time}
+              from={scanFrom}
+              calm={place !== null || planted !== null}
+            />
+          )}
         </div>
         <canvas className="hero-pour" aria-hidden="true" />
         {ridgeUp && (
